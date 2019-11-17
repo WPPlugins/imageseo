@@ -7,6 +7,7 @@ if (! defined('ABSPATH')) {
 use ImageSeoWP\Helpers\TabsAdmin;
 use ImageSeoWP\Helpers\AltTags;
 
+
 $options_available = [
     'active_alt_write_upload' => [
         'key'         => 'active_alt_write_upload',
@@ -31,7 +32,22 @@ $currentLanguage = ($this->owner['plan']['slug'] === 'free'  && $this->owner['bo
 
 ?>
 
+<h3><?php esc_html_e('Overview', 'imageseo'); ?></h3>
+<hr>
+<div class="imageseo-flex" style="margin-bottom:40px;">
+	<div class="fl-2 imageseo-overview">
+		<?php include_once __DIR__ . '/../_optimization.php'; ?>
+	</div>
+	<?php if(imageseo_allowed()): ?>
+		<div class="fl-2">
+			<?php include_once __DIR__ . '/../_plan_need.php'; ?>
+		</div>
+	<?php endif; ?>
+</div>
 
+
+<h3><?php esc_html_e('Options', 'imageseo'); ?></h3>
+<hr>
 <table class="form-table">
     <tbody>
         <tr valign="top">

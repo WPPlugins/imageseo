@@ -1,34 +1,37 @@
 <?php
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
     exit;
 }
 
 use ImageSeoWP\Helpers\AttachmentMeta;
 
+$totalNoAlt = imageseo_get_service('ImageLibrary')->getNumberImageNonOptimizeAlt();
+$totalAlt = imageseo_get_service('ImageLibrary')->getNumberImageOptimizeAlt();
+$percentLoose = imageseo_get_service('ImageLibrary')->getPercentLooseTraffic($totalNoAlt);
+
 $queryAlreadyAttachmentsOptimization = apply_filters('imageseo_query_already_attachments_optimization', [
-    'post_type' => 'attachment',
-    'post_status' => 'inherit',
+    'post_type'      => 'attachment',
+    'post_status'    => 'inherit',
     'posts_per_page' => -1,
-    'meta_key' => AttachmentMeta::REPORT,
-    'meta_compare' => 'EXISTS',
+    'meta_key'       => AttachmentMeta::REPORT,
+    'meta_compare'   => 'EXISTS',
     'post_mime_type' => 'image/jpeg,image/gif,image/jpg,image/png',
-    'fields' => 'ids',
-    'orderby' => 'id',
-    'order'   => 'ASC',
+    'fields'         => 'ids',
+    'orderby'        => 'id',
+    'order'          => 'ASC',
 ]);
 
 $attachmentsAlreadyReport = new WP_Query($queryAlreadyAttachmentsOptimization);
 
-
 $queryAttachmentsOptimization = apply_filters('imageseo_query_attachments_optimization', [
-    'post_type' => 'attachment',
-    'post_status' => 'inherit',
+    'post_type'      => 'attachment',
+    'post_status'    => 'inherit',
     'post_mime_type' => 'image/jpeg,image/gif,image/jpg,image/png',
     'posts_per_page' => -1,
-    'fields' => 'ids',
-    'orderby' => 'id',
-    'order'   => 'ASC',
+    'fields'         => 'ids',
+    'orderby'        => 'id',
+    'order'          => 'ASC',
 ]);
 $attachments = new WP_Query($queryAttachmentsOptimization);
 
@@ -36,7 +39,7 @@ $total = count($attachments->posts);
 $totalAlreadyReport = count($attachmentsAlreadyReport->posts);
 
 $currentProcess = get_option('_imageseo_current_processed', 0);
-$limitImages =  $this->owner['plan']['limit_images'] + $this->owner['bonus_stock_images'];
+$limitImages = $this->owner['plan']['limit_images'] + $this->owner['bonus_stock_images'];
 ?>
 
 <script>
@@ -48,12 +51,20 @@ $limitImages =  $this->owner['plan']['limit_images'] + $this->owner['bonus_stock
 
 <div id="wrap-imageseo">
     <div class="wrap">
-        <h3><?php esc_html_e('ImageSEO - Bulk Optimization', 'imageseo'); ?></h3>
+        <h2><?php esc_html_e('ImageSEO - Bulk Optimization', 'imageseo'); ?></h2>
         <hr />
-		<h4><?php esc_html_e('We use Artificial Intelligence and Machine Learning to generate your alternative texts and rename your files. Image processing can therefore take up to 30 seconds.', 'imageseo'); ?></h4>
-        <p>
-            <strong><?php esc_html_e('Total number of image(s) to be processed : ', 'imageseo'); ?></strong> <?php echo $total; ?>
-        </p>
+        <h3><?php esc_html_e('Overview', 'imageseo'); ?></h3>
+
+		<div class="imageseo-flex">
+			<div class="fl-2 imageseo-overview">
+				<?php include_once __DIR__ . '/_optimization.php'; ?>
+			</div>
+			<div class="fl-2">
+				<?php include_once __DIR__ . '/_plan_need.php'; ?>
+			</div>
+		</div>
+		
+		<hr />
         <p>
 			<strong><?php esc_html_e('Number of image(s) that have already been processed : ', 'imageseo'); ?></strong> <?php echo $totalAlreadyReport; ?>
 			<br />
@@ -61,7 +72,7 @@ $limitImages =  $this->owner['plan']['limit_images'] + $this->owner['bonus_stock
         </p>
         <p>
             <strong><?php esc_html_e('Images consumption: ', 'imageseo'); ?></strong> <?php echo $this->owner['current_request_images']; ?> / <?php echo $limitImages; ?>
-			<?php if($this->owner['bonus_stock_images'] > 0): ?>
+			<?php if ($this->owner['bonus_stock_images'] > 0): ?>
 			(<?php echo sprintf(esc_html('including %s bonus credit'), $this->owner['bonus_stock_images']); ?>)
 			<?php endif; ?>
 		</p>
@@ -79,7 +90,7 @@ $limitImages =  $this->owner['plan']['limit_images'] + $this->owner['bonus_stock
 			</div>
 		<?php endif; ?>
 
-      	<h2><?php _e('Choose your process:', 'imageseo'); ?></h2>
+      	<h3><?php _e('Choose your process:', 'imageseo'); ?></h3>
 		<p><?php _e('No worries, you can get a preview of the results before going further.', 'imageseo'); ?>
 		<div class="option">
 			<label>
@@ -87,13 +98,13 @@ $limitImages =  $this->owner['plan']['limit_images'] + $this->owner['bonus_stock
 				<?php _e('Start a new process (The ALT and file names that you have already generated will be updated)', 'imageseo'); ?>
 			</label>
 		</div>
-		<?php if ($currentProcess !== 0): ?>
+		<?php if (0 !== $currentProcess): ?>
 		<br />
 		<div class="option">
 			<label>
 				<input type="radio" name="method" value="old">
 				<?php _e('Continue the current process', 'imageseo'); ?>
-				<span>(<?php echo sprintf('%s/%s', $currentProcess+1, $total); ?>)</span>
+				<span>(<?php echo sprintf('%s/%s', $currentProcess + 1, $total); ?>)</span>
 			</label>
 		</div>
 		<?php endif; ?>
@@ -122,6 +133,7 @@ $limitImages =  $this->owner['plan']['limit_images'] + $this->owner['bonus_stock
 			</label>
 		</div>
 		<br />
+		<h3><?php esc_html_e('Image processing can therefore take up to 30 seconds (by image).', 'imageseo'); ?></h3>
 		<button class="button button-primary" id="imageseo-bulk-reports--preview">
 			<span><?php esc_html_e('Optimization preview', 'imageseo'); ?></span>
 			<div class="imageseo-loading" style="display:none;"></div>
@@ -135,6 +147,7 @@ $limitImages =  $this->owner['plan']['limit_images'] + $this->owner['bonus_stock
 		<button class="button button-secondary" id="imageseo-bulk-reports--stop" disabled>
 			<span><?php esc_html_e('Stop', 'imageseo'); ?></span>
 		</button>
+		<p><?php esc_html_e('If you preview the results, it will consume 1 credit per image. On the other hand, once you preview, you will not have any additional consumption if you want to make the change', 'imageseo'); ?>
         <hr>
         <div id="imageseo-percent-bulk" class="imageseo-percent">
             <div class="imageseo-percent--item">0%</div>
