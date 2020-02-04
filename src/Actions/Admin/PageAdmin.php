@@ -38,7 +38,7 @@ class PageAdmin
             'manage_options',
             Pages::SETTINGS,
             [$this, 'pluginSettingsPage'],
-            IMAGESEO_URL_DIST . '/images/favicon.png'
+           'dashicons-imageseo-logo'
         );
 
         add_submenu_page(
@@ -51,11 +51,19 @@ class PageAdmin
         );
         add_submenu_page(
             Pages::SETTINGS,
-            __('Bulk Optimization', 'imageseo'),
-            __('Bulk Optimization', 'imageseo'),
+            __('Alt & Name Optimizer', 'imageseo'),
+            __('Alt & Name Optimizer', 'imageseo'),
             'manage_options',
             'imageseo-optimization',
             [$this, 'optimizationPage']
+        );
+        add_submenu_page(
+            Pages::SETTINGS,
+            __('Social Card Optimizer', 'imageseo'),
+            __('Social Card Optimizer', 'imageseo'),
+            'manage_options',
+            'imageseo-social-media',
+            [$this, 'socialMedia']
         );
     }
 
@@ -72,7 +80,7 @@ class PageAdmin
      */
     public function pluginSettingsPage()
     {
-        $this->owner = $this->clientServices->getApiKeyOwner();
+        $this->owner = $this->clientServices->getOwnerByApiKey();
 
         if (isset($_GET['tab'])) { // phpcs:ignore
             $this->tab_active = sanitize_text_field(wp_unslash($_GET['tab'])); // phpcs:ignore
@@ -85,9 +93,16 @@ class PageAdmin
 
     public function optimizationPage()
     {
-        $this->owner = $this->clientServices->getApiKeyOwner();
+        $this->owner = $this->clientServices->getOwnerByApiKey();
         $this->languages = $this->clientServices->getLanguages();
         $this->options = $this->optionServices->getOptions();
         include_once IMAGESEO_TEMPLATES_ADMIN_PAGES . '/optimization.php';
+    }
+
+    public function socialMedia()
+    {
+        $this->owner = $this->clientServices->getOwnerByApiKey();
+        $this->options = $this->optionServices->getOptions();
+        include_once IMAGESEO_TEMPLATES_ADMIN_PAGES . '/social-media.php';
     }
 }

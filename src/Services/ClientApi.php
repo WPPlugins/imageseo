@@ -45,7 +45,7 @@ class ClientApi
      *
      * @return array
      */
-    public function getApiKeyOwner($apiKey = null)
+    public function getOwnerByApiKey($apiKey = null)
     {
         $response = $this->getClient($apiKey)->getResource('Projects')->getOwner();
         if (!$response['success']) {
@@ -68,5 +68,17 @@ class ClientApi
         }
 
         return $response['result'];
+    }
+
+    /**
+     * @param array $data
+     *
+     * @return Image
+     */
+    public function generateSocialMediaImage($data)
+    {
+        list($body) = $this->getClient()->getResource('SocialMedia')->generateSocialMediaImage($data);
+
+        return $body;
     }
 }

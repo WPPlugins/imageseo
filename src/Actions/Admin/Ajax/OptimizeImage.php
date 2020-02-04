@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 
 use ImageSeoWP\Exception\NoRenameFile;
 
-class Optimize
+class OptimizeImage
 {
     public function __construct()
     {
@@ -22,6 +22,7 @@ class Optimize
     {
         add_action('wp_ajax_imageseo_preview_optimize_alt', [$this, 'getPreviewAlt']);
         add_action('wp_ajax_imageseo_preview_optimize_filename', [$this, 'getPreviewFilename']);
+        add_action('wp_ajax_imageseo_preview_data_report', [$this, 'getPreviewDataReport']);
         add_action('wp_ajax_imageseo_optimize_alt', [$this, 'optimizeAlt']);
         add_action('wp_ajax_imageseo_optimize_filename', [$this, 'optimizeFilename']);
         add_action('wp_ajax_imageseo_save_current_bulk', [$this, 'saveCurrentBulk']);
@@ -93,6 +94,68 @@ class Optimize
         wp_send_json_success($alt);
     }
 
+    public function getPreviewDataReport()
+    {
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error([
+                'code' => 'not_authorized',
+            ]);
+            exit;
+        }
+
+        if (!isset($_POST['attachmentId']) || !isset($_POST['altTemplate'])) {
+            wp_send_json_error([
+                'code' => 'missing_parameters',
+            ]);
+
+            return;
+        }
+
+        $attachmentId = (int) $_POST['attachmentId'];
+
+        $excludeFilenames = [];
+        try {
+            $excludeFilenames = isset($_POST['excludeFilenames']) ? json_decode(stripslashes($_POST['excludeFilenames']), true) : [];
+        } catch (\Exception $e) {
+            $excludeFilenames = [];
+        }
+
+        list($filename, $extension) = $this->getFilenameForPreview($attachmentId, $excludeFilenames);
+        $template = sanitize_text_field($_POST['altTemplate']);
+        $alt = $this->tagsToStringServices->replace($template, $attachmentId);
+
+        wp_send_json_success([
+            'filename'  => $filename,
+            'extension' => $extension,
+            'alt'       => $alt,
+        ]);
+    }
+
+    protected function getFilenameForPreview($attachmentId, $excludeFilenames = [])
+    {
+        try {
+            $filename = $this->renameFileServices->getNameFileWithAttachmentId($attachmentId, $excludeFilenames);
+        } catch (NoRenameFile $e) {
+            $filename = $this->renameFileServices->getFilenameByAttachmentId($attachmentId);
+        }
+
+        $splitFilename = explode('.', $filename);
+        if (1 === count($splitFilename)) { // Need to retrieve current extension
+            $currentFilename = wp_get_attachment_image_src($attachmentId, 'full');
+            $splitCurrentFilename = explode('.', $currentFilename[0]);
+            $extension = $splitCurrentFilename[count($splitCurrentFilename) - 1];
+        } else {
+            $extension = $splitFilename[count($splitFilename) - 1];
+            array_pop($splitFilename);
+            $filename = implode('.', $splitFilename);
+        }
+
+        return [
+            $filename,
+            $extension,
+        ];
+    }
+
     public function getPreviewFilename()
     {
         if (!current_user_can('manage_options')) {
@@ -119,22 +182,7 @@ class Optimize
             $excludeFilenames = [];
         }
 
-        try {
-            $filename = $this->renameFileServices->getNameFileWithAttachmentId($attachmentId, $excludeFilenames);
-        } catch (NoRenameFile $e) {
-            $filename = $this->renameFileServices->getFilenameByAttachmentId($attachmentId);
-        }
-
-        $splitFilename = explode('.', $filename);
-        if (1 === count($splitFilename)) { // Need to retrieve current extension
-            $currentFilename = wp_get_attachment_image_src($attachmentId, 'full');
-            $splitCurrentFilename = explode('.', $currentFilename[0]);
-            $extension = $splitCurrentFilename[count($splitCurrentFilename) - 1];
-        } else {
-            $extension = $splitFilename[count($splitFilename) - 1];
-            array_pop($splitFilename);
-            $filename = implode('.', $splitFilename);
-        }
+        list($filename, $extension) = $this->getFilenameForPreview($attachmentId, $excludeFilenames);
 
         wp_send_json_success([
             'filename'                   => $filename,
