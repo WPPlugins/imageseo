@@ -26,7 +26,6 @@ class ImageSocial
         $medias = [
             SocialMedia::OPEN_GRAPH['name'],
         ];
-
         foreach ($medias as $media) {
             $id = get_post_meta($postId, sprintf('_imageseo_social_media_image_%s', $media), true);
             if (!$id) {

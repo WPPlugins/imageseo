@@ -110,7 +110,6 @@ class GenerateImageBackgroundProcess extends WPBackgroundProcess
         $medias = [
             SocialMedia::OPEN_GRAPH['name'],
         ];
-
         $settings = imageseo_get_service('Option')->getOption('social_media_settings');
 
         $siteTitle = get_bloginfo('name');
