@@ -7,12 +7,75 @@ if (!defined('ABSPATH')) {
 }
 
 use ImageSeoWP\Helpers\AttachmentMeta;
+use ImageSeoWP\Helpers\Bulk\AltSpecification;
 
 class QueryImages
 {
     protected $numberImageNonOptimizeAlt = 0;
 
     protected $totalImages = 0;
+
+    public function getImagesNoAltByListIds($ids)
+    {
+        global $wpdb;
+        $sqlQuery = 'SELECT p.ID ';
+        $sqlQuery .= "FROM {$wpdb->posts} p ";
+        $sqlQuery .= "LEFT JOIN {$wpdb->postmeta} AS pmOnlyEmpty ON ( p.ID = pmOnlyEmpty.post_id ) ";
+        $sqlQuery .= "LEFT JOIN {$wpdb->postmeta} AS pmOnlyEmpty2 ON (p.ID = pmOnlyEmpty2.post_id AND pmOnlyEmpty2.meta_key = '_wp_attachment_image_alt' ) ";
+
+        // == WHERE
+        $sqlQuery .= 'WHERE 1=1 ';
+        $sqlQuery .= "AND p.ID IN ($ids) ";
+        $sqlQuery .= "AND ( 
+            ( pmOnlyEmpty.meta_key = '_wp_attachment_image_alt' AND pmOnlyEmpty.meta_value = '' ) 
+            OR 
+            pmOnlyEmpty2.post_id IS NULL
+            )  ";
+
+        $sqlQuery .= "AND (p.post_mime_type = 'image/jpeg' OR p.post_mime_type = 'image/gif' OR p.post_mime_type = 'image/jpg' OR p.post_mime_type = 'image/png') ";
+        $sqlQuery .= "AND p.post_type = 'attachment' ";
+        $sqlQuery .= "AND ((p.post_status = 'publish' OR p.post_status = 'future' OR p.post_status = 'pending' OR p.post_status = 'inherit' OR p.post_status = 'private')) ";
+        $sqlQuery .= 'GROUP BY p.ID';
+
+        $result = $wpdb->get_results($sqlQuery, ARRAY_N);
+        if (empty($result)) {
+            return [];
+        }
+
+        return call_user_func_array('array_merge', $result);
+    }
+
+    public function getWooCommerceIdsGallery($options)
+    {
+        global $wpdb;
+        $sqlQuery = "SELECT pm.meta_value
+            FROM {$wpdb->posts} p 
+            INNER JOIN {$wpdb->postmeta} pm ON (
+                pm.post_id = p.id
+                AND pm.meta_value IS NOT NULL
+                AND pm.meta_key = '_product_image_gallery'
+        )";
+
+        $result = $wpdb->get_results($sqlQuery, ARRAY_N);
+        if (empty($result)) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($result as $item) {
+            $idsGallery = array_filter(explode(',', $item[0]));
+
+            $ids = array_merge($ids, $idsGallery);
+        }
+
+        $ids = array_unique($ids);
+
+        if (AltSpecification::FILL_ONLY_EMPTY !== $options['alt_fill']) {
+            return $ids;
+        }
+
+        return $this->getImagesNoAltByListIds(implode(', ', $ids));
+    }
 
     public function getPostByAttachmentId($attachmentId)
     {
@@ -97,17 +160,27 @@ class QueryImages
     /**
      * @return int
      */
-    public function getNumberImageNonOptimizeAlt()
+    public function getNumberImageNonOptimizeAlt($options = ['withCache' => true, 'forceQuery' => false])
     {
-        if ($this->numberImageNonOptimizeAlt) {
+        if (!isset($options['withCache'])) {
+            $options['withCache'] = true;
+        }
+
+        if (!isset($options['forceQuery'])) {
+            $options['forceQuery'] = false;
+        }
+
+        if ($this->numberImageNonOptimizeAlt && $options['withCache']) {
             return $this->numberImageNonOptimizeAlt;
         }
 
-        $total = get_option('imageseo_get_number_image_non_optimize_alt');
-        if ($total) {
-            $this->numberImageNonOptimizeAlt = $total;
+        if (!$options['forceQuery']) {
+            $total = get_option('imageseo_get_number_image_non_optimize_alt');
+            if ($total) {
+                $this->numberImageNonOptimizeAlt = $total;
 
-            return $total;
+                return $total;
+            }
         }
 
         global $wpdb;
@@ -123,7 +196,7 @@ class QueryImages
 
         $this->numberImageNonOptimizeAlt = (int) $wpdb->get_var(apply_filters('imageseo_sql_query_number_image_non_optimize_alt', $sqlQuery));
 
-        update_option('imageseo_get_number_image_non_optimize_alt', $this->numberImageNonOptimizeAlt);
+        update_option('imageseo_get_number_image_non_optimize_alt', $this->numberImageNonOptimizeAlt, false);
 
         return $this->numberImageNonOptimizeAlt;
     }
@@ -131,17 +204,27 @@ class QueryImages
     /**
      * @return int
      */
-    public function getTotalImages()
+    public function getTotalImages($options = ['withCache' => true, 'forceQuery' => false])
     {
-        if ($this->totalImages) {
+        if (!isset($options['withCache'])) {
+            $options['withCache'] = true;
+        }
+
+        if (!isset($options['forceQuery'])) {
+            $options['forceQuery'] = false;
+        }
+
+        if ($this->totalImages && $options['withCache']) {
             return $this->totalImages;
         }
 
-        $total = get_option('imageseo_get_total_images');
-        if ($total) {
-            $this->totalImages = $total;
+        if (!$options['forceQuery']) {
+            $total = get_option('imageseo_get_total_images');
+            if ($total) {
+                $this->totalImages = $total;
 
-            return $total;
+                return $total;
+            }
         }
 
         global $wpdb;
@@ -155,7 +238,7 @@ class QueryImages
 
         $this->totalImages = (int) $wpdb->get_var(apply_filters('imageseo_sql_query_total_images', $sqlQuery));
 
-        update_option('imageseo_get_total_images', $this->totalImages);
+        update_option('imageseo_get_total_images', $this->totalImages, false);
 
         return $this->totalImages;
     }

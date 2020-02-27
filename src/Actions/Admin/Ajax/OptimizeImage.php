@@ -52,7 +52,7 @@ class OptimizeImage
             'state'           => json_decode(stripslashes($_POST['state'])),
             'count_optimized' => (int) $_POST['countOptimized'],
             'last_updated'    => $now->format('Y-m-d H:i:s'),
-        ]);
+        ], false);
 
         wp_send_json_success();
     }
@@ -209,6 +209,8 @@ class OptimizeImage
 
         $attachmentId = (int) $_POST['attachmentId'];
         $alt = sanitize_text_field($_POST['alt']);
+
+        $currentAlt = $this->altServices->getAlt($attachmentId);
 
         $this->altServices->updateAlt($attachmentId, $alt);
 

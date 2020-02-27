@@ -4,7 +4,7 @@ Tags: image seo, alt, alt text, open graph, seo
 Requires at least: 4.7+
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: v1.2.3
+Stable tag: v1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,8 +30,8 @@ Our Image SEO plugin works in all the major languages and is compatible with all
 
 Image SEO helps to grow your organic and social traffic. We optimize your media library and your image gallery for Search Engines and Social Media using Artificial Intelligence.
 
-* On-upload : automatically fills out your images alternative texts (ALT tag or ALT text) when you upload them in the Library;
-* On-upload: AAutomatically rewrites your image and photo names when you upload them in the Library ;
+* On-upload : Automatically fills out your images alternative texts (ALT tag or ALT text) when you upload them in the Library;
+* On-upload: Automatically rewrites your image and photo names when you upload them in the Library ;
 * On-upload: Generate amazing social cards for Twitter, Facebook, LinkedIn and Pinterest for you post and articles.
 * Bulk : automatically rewrites with SEO friendly content all the alt text and names of the images available in your library;
 * Checks: that all your images have an alternative text;
@@ -135,6 +135,14 @@ Image SEO currently supports English and French.
 To help us translate Image SEO in your language, contact us
 
 == Changelog ==
+
+= 1.2.4 (02-26-2020) =
+- Bugfix: Updating the cache on the image counter
+- Improved: Background image counter processing (performance improvement)
+- Improved : Possibility to go back on a file name change
+- Remove useless files
+- Removing autoload from some options
+- Removing the duration of permanent image redirections (htaccess)
 
 = 1.2.3 (02-19-2020) =
 - Bugfix: Selection of the default language at the time of upload

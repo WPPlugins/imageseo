@@ -54,7 +54,7 @@ class Alt
         $alt = $this->tagsToStringServices->replace($template, $attachmentId);
         $alt = apply_filters('imageseo_update_alt_attachment_value', $alt, $attachmentId);
 
-        update_post_meta($attachmentId, '_wp_attachment_image_alt', $alt);
+        $this->updateAlt($attachmentId, $alt);
     }
 
     /**
@@ -63,7 +63,21 @@ class Alt
      */
     public function updateAlt($attachmentId, $alt)
     {
+        $currentAlt = $this->getAlt($attachmentId);
         update_post_meta($attachmentId, '_wp_attachment_image_alt', apply_filters('imageseo_update_alt', $alt, $attachmentId));
+
+        // Update counter
+        if (empty($currentAlt) && !empty($alt)) { // Empty => Not empty
+            $total = get_option('imageseo_get_number_image_non_optimize_alt');
+            if ($total) {
+                update_option('imageseo_get_number_image_non_optimize_alt', (int) $total - 1, false);
+            }
+        } elseif (empty($alt)) { // No alt
+            $total = get_option('imageseo_get_number_image_non_optimize_alt');
+            if ($total) {
+                update_option('imageseo_get_number_image_non_optimize_alt', (int) $total + 1, false);
+            }
+        }
     }
 
     /**
