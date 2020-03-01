@@ -4,7 +4,7 @@ Tags: image seo, alt, alt text, open graph, seo
 Requires at least: 4.7+
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: v1.2.4
+Stable tag: v1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Don’t feel guilty: nobody enjoys writing images alt text, meta titles, pintere
 
 The plugin also allows to manually edit images names. 
 
-Our image optimization plugin is compatible with WooCommerce, NextGen Gallery, Yoast, SEOPress, All in one SEO, Divi and Elementor and all the major theme builders and plugin.
+Our image optimization plugin is compatible with WooCommerce, NextGen Gallery, Yoast, SEOPress, All in one SEO, and all the major plugin.
 
 Our Image SEO plugin works in all the major languages and is compatible with all the major image formats (JPEG, PNG, WebP, GIF, etc.).
 
@@ -81,7 +81,6 @@ We use Artificial Intelligences (AI) and Machine Learning (ML) to analyze your i
 Image SEO optimize your Media Library and your image gallery for Search Engines and Social Media using Artificial Intelligence.
 
 * Automatically fill out your images alternative texts (ALT Attribute for IMG) when you upload them in the library;
-* Optimize and rewrite all your image and photo filenames (Bulk Optimization);
 * Optimize your images data attributes for Pinterest, Facebook and Twitter (hashtag, description, URL, ID, Media, data-pin description, data-pin-media, data-pin-id);
 * See how many alternative texts are missing ;
 * Compatibility and support for Featured Images;
@@ -119,7 +118,7 @@ An alt tag, also known as "alt attribute" and "alt description," is an HTML 
 
 = Do I lose my alts if I downgrade my plan ? =
 
-Of course not ! You will keep the alt texts and filenames we generated for you.
+Of course not ! You will keep the alt texts we generated for you.
 
 = Do you provide image compression ? =
 
@@ -127,7 +126,7 @@ Not yet, we leave it to our friends from Imagify.
 
 = Does Image SEO integrates with other plugins? =
 
-We are compatible with almost every plugin including : Featured Images, WooCommerce, NextGen Photo Gallery, Responsive Photo Gallery, FooGallery, Custom Post Type Images and page builders like Elementor, Origin, Divi, etc. ImageSEO also works with every image version : – full-sized optimized image, – full-sized WebP image, – optimized thumbnails, – WebP thumbnails.
+We are compatible with almost every plugin including : Featured Images, WooCommerce, NextGen Photo Gallery, Responsive Photo Gallery, FooGallery, Custom Post Type Images. ImageSEO also works with every image version : – full-sized optimized image, – full-sized WebP image, – optimized thumbnails, – WebP thumbnails.
 
 = Is Image SEO available in my language? =
 
@@ -135,6 +134,11 @@ Image SEO currently supports English and French.
 To help us translate Image SEO in your language, contact us
 
 == Changelog ==
+
+= 1.2.5 (03-01-2020) =
+- New: Social card compatible with Rank Math
+- Remove bulk filename
+- Improved: Process rename and alt on upload file
 
 = 1.2.4 (02-26-2020) =
 - Bugfix: Updating the cache on the image counter
