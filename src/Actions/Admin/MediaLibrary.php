@@ -43,6 +43,9 @@ class MediaLibrary
             return $metadata;
         }
 
+        $file = explode('.', basename($metadata['file']));
+        $extension = array_pop($file);
+
         $activeAltOnUpload = $this->optionService->getOption('active_alt_write_upload');
         $activeRenameOnUpload = $this->optionService->getOption('active_rename_write_upload');
 
@@ -75,15 +78,14 @@ class MediaLibrary
         if ($activeRenameOnUpload) {
             try {
                 $filename = $this->renameFileService->getNameFileWithAttachmentId($attachmentId);
-                $result = $this->renameFileService->updateFilename($attachmentId, $filename, $metadata, ['backup' => false, 'onUpload' => true]);
-                if (array_key_exists('metadata', $result)) {
-                    $metadata = $result['metadata'];
+                if (!empty($filename)) {
+                    $this->renameFileService->updateFilename($attachmentId, sprintf('%s.%s', $filename, $extension));
                 }
-
-                return $metadata;
             } catch (NoRenameFile $e) {
             }
         }
+
+        return $metadata;
     }
 
     /**
@@ -148,7 +150,7 @@ class MediaLibrary
     public function manageMediaColumns($columns)
     {
         $columns['imageseo_alt'] = __('Alt', 'imageseo');
-        // $columns['imageseo_filename'] = __('Filename', 'imageseo');
+        $columns['imageseo_filename'] = __('Filename ImageSEO', 'imageseo');
 
         return $columns;
     }
@@ -193,13 +195,14 @@ class MediaLibrary
 
     public function renderFilename($attachmentId)
     {
-        $filename = $this->renameFileService->getFilenameByAttachmentId($attachmentId);
-        $splitFilename = explode('.', $filename);
-        array_pop($splitFilename);
-        $filename = implode('-', $splitFilename);
-        $haveAlreadyReport = $this->reportImageService->haveAlreadyReportByAttachmentId($attachmentId); ?>
+        $filename = $this->renameFileService->getFilenameByImageSEOWithAttachmentId($attachmentId);
+
+        $data = ['url' => ''];
+        if (!empty($filename)) {
+            $data = $this->renameFileService->getFilenameDataImageSEOWithAttachmentId($attachmentId, $filename);
+        } ?>
         <div class="media-column-imageseo">
-            <span class="text"><?php esc_html_e("Don't use a file extension but just the name.", 'imageseo'); ?>
+            <span class="text" style="margin-bottom:5px; display:block;"><?php esc_html_e('Choose a new file name.', 'imageseo'); ?></span>
             <div id="wrapper-imageseo-filename-<?php echo $attachmentId; ?>" class="wrapper-imageseo-input-filename">
                 <input
                     type="text"
@@ -214,7 +217,14 @@ class MediaLibrary
                     <span><?php _e('Submit', 'imageseo'); ?></span>
                     <div class="imageseo-loading imageseo-loading--library" style="display:none"></div>
                 </button>
+
             </div>
+            <span class="text" style="margin-bottom:5px; display:block;" id="imageseo-message-<?php echo $attachmentId; ?>"></span>
+            <?php if (!empty($filename)): ?>
+                <a target="_blank" href="<?php echo $this->renameFileService->getLinkFileImageSEO(sprintf('%s.%s', $data['filename_without_extension'], $data['extension'])); ?>" style="margin:5px 0px; display:block;">
+                    <?php _e('View Image', 'imageseo'); ?>
+                </a>
+            <?php endif; ?>
             <br />
             <a id="imageseo-rename-file<?php echo $attachmentId; ?>" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=imageseo_rename_attachment&attachment_id=' . $attachmentId), 'imageseo_rename_attachment')); ?>" class="button button-primary">
                 <?php echo __('Rename file automatically', 'imageseo'); ?>
