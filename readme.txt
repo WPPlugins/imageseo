@@ -1,10 +1,10 @@
-===  Image SEO Optimizer – auto images alt text, Media name & open graph tag – WooCommerce friendly ===
+===  Image SEO Optimizer - auto images alt text, name and open graph tag - WooCommerce friendly ===
 Contributors: gmulti
 Tags: image seo, alt, alt text, open graph, seo
-Requires at least: 4.9+
-Tested up to: 5.4
+Requires at least: 4.8+
+Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: v1.2.10
+Stable tag: v1.2.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,27 +12,23 @@ Image SEO optimizer is the best plugin WordPress to optimize your image alternat
 
 == Description ==
 
-Image SEO optimizer is the best plugin WordPress to optimize your image alternative texts (alt text or alt tag) and media names with SEO friendly content. The plugin can optimize your image html attributes on upload or bulk your entire Library. Start saving time with your image gallery optimization, improve your WordPress accessibility and grow your organic traffic! Image SEO Optimizer if you have to process a lot of media.
+Image SEO optimizer is the best plugin WordPress to optimize your image alternative texts (alt text or alt tag) and names with SEO friendly content. The plugin can optimize your image html attributes on upload or bulk your entire Library. Start saving time with your image gallery optimization, improve your WordPress accessibility and grow your organic traffic!
 
-Our plugin also auto generates amazing Social Media images for your articles using The Open Graph protocol (og tag). With customized post previews for Social Media, your click rate on Facebook, Twitter, LinkedIn and Pinterest will skyrocket.
+Our plugin also auto generates amazing Social Media images for your articles using The Open Graph protocol (og tag).
 
-Don’t feel guilty: nobody enjoys writing images alt text, meta titles, pinterest attributes, Twitter or Facebook card attributes and images description. Leave it to our auto image attributes generator (alt tags generator, media names generator, open graph tags generator) and rename all your images’ attributes at once. The plugin use AI to automatically update your Image Attributes.
+Don’t feel guilty: nobody enjoys writing images alt text, meta titles, pinterest attributes, Twitter or Facebook card attributes and images description. Leave it to our auto alt tags generator.
 
-In addition to the auto Media file renamer, the plugin also allows to easily edit images names manually. That’s useful if you want to do some adjustment for a better SEO.
+The plugin also allows to manually edit images names.
 
-Our image optimization plugin is compatible with WooCommerce, NextGen Gallery, Yoast, SEOPress, WP Rocket, Real Media Library, All in one SEO, WP Retina 2x, Polylang, WPML and all the major plugins and themes available in the directory.
+Our image optimization plugin is compatible with WooCommerce, NextGen Gallery, Yoast, SEOPress, All in one SEO, and all the major plugin.
 
-Image SEO plugin works in all the major languages and is compatible with all the major image formats (JPEG, PNG, WebP, GIF, etc.).
-
-Image SEO doesn’t optimize title tags / title texts because they are not relevant for SEO. The plugin doesn’t optimize image caption either.
+Our Image SEO plugin works in all the major languages and is compatible with all the major image formats (JPEG, PNG, WebP, GIF, etc.).
 
 [Get your API Key and try with your own images!](https://app.imageseo.io/register-wordpress)
 
-Or discover why hundreds of digital agencies are using our plugin all over the world !
-
 = What Image SEO Optimizer does ? =
 
-Image SEO Optimizer is a time saver plugin. It helps to grow your organic and social traffic and visibility in image searches. We optimize your media library and your image gallery for Search Engines and Social Media using Artificial Intelligence.
+Image SEO helps to grow your organic and social traffic. We optimize your media library and your image gallery for Search Engines and Social Media using Artificial Intelligence.
 
 * On-upload : Automatically fills out your images alternative texts (ALT tag or ALT text) when you upload them in the Library;
 * On-upload: Automatically rewrites your image and photo names when you upload them in the Library ;
@@ -42,9 +38,9 @@ Image SEO Optimizer is a time saver plugin. It helps to grow your organic and so
 * Offers you the possibility to optimize your pages for Social Media. The plugin is compatible with Pinterest (description, URL, ID, Media), Twitter (Twitter cards), Facebook and LinkedIn.
 * Offers you the possibility to optimize your images for Pinterest (description, URL, ID, Media).
 
-Image SEO saves your time, improves your ranking on image keywords and allows you to attract new visitors on your blog, gallery or website. The plugin has many filters, making it thus ideal to optimize and bulk edit WooCommerce product sheets and their images.
+Image SEO saves your time, improves your ranking on image keywords and allows you to attract new visitors on your blog, gallery or website. The plugin has many filters, making it thus ideal to optimize WooCommerce product sheets.
 
-Advanced users can change the way the alt texts are written and the files renamed by using the plugin’s filters.
+Example of what our image SEO plugin does :
 
 <strong>From</strong> : `<img src="1235HDFRE.JPG ">`
 <strong>To</strong> : `<img src="Landscape.JPG" alt="Landscape of a beach in California">`
@@ -52,6 +48,7 @@ Advanced users can change the way the alt texts are written and the files rename
 We rename your medias for a better SEO. We help you to get rid of your bad image names that Search Engines (Google, Bing, Qwant) dislike. We also improve your website accessibility : image alternatives texts are optimized with relevant keywords to help users with screen readers.
 
 Leave us this time consuming activity and spare your time and your imagination for something else! The plugin is ideal for artists, photographers, E-Commerce, store owners, niche sites, business, local business, startups, directories, travel agencies, newspapers, digital agencies, bloggers and marketplace websites.
+
 
 = WHY MUST YOU USE IMAGE SEO WORDPRESS PLUGIN ? =
 
@@ -63,15 +60,6 @@ Because optimizing your images will have a positive impact on your global SEO st
 Because Images are more compelling than words when it comes to sell or tell certain things. Improve your images ranking in Google, Qwant and Bing will improve your conversion rate: Image SEO does it !
 
 Because it’s easier to rank on competitive keywords during image searches (and Image SEO does it, but you knew it already ;))
-
-Image SEO is not a plugin for folder management, it only impacts the way filenames are written.
-
-= Image SEO Optimizer for WooCommerce =
-
-Our plugin is ideal for WooCommerce. Image SEO boosts your productivity and gives you massive time savings with its bulk edit function for WooCommerce images and product sheets.
-In addition to the result our Artificial Intelligence provide you with, you can use Product titles as image alt text attribute or image filename.
-
-Our SEO plugin has been designed to enhance the power of WooCommerce stores and sales.
 
 = HOW TO GET YOUR API KEY SET UP IMAGE SEO WORDPRESS PLUGIN ? =
 
@@ -126,41 +114,33 @@ Bilder optimieren ; Suchmaschinenoptimierung ; Posicionamiento en buscadores;  o
 == Frequently Asked Questions ==
 
 = What is an alternative text? =
-
-Alternative texts or alt tag, also known as “alt attribute” and “alt description,” is an HTML attribute applied to image tags to provide a text alternative for search engines. Images with alt texts positively impact SEO.
-Our plugin is an auto alt texts generator.
+An alt tag, also known as "alt attribute" and "alt description," is an HTML attribute applied to image tags to provide a text alternative for search engines. Images with alt texts positively impact SEO. (ie : <img alt="This is the logo of ImageSEO, the best images SEO plugin for WordPress">).
 
 = Do I lose my alts if I downgrade my plan ? =
 
-Of course not ! You will keep the alt texts and the filenames we generated for you. The same for open graph tags.
+Of course not ! You will keep the alt texts we generated for you.
 
 = Do you provide image compression ? =
 
-Not yet, we leave it to our friends from Imagify, Smush, Optimole, Short Pixel or Robin Image Optimizer.
+Not yet, we leave it to our friends from Imagify.
 
-= Does Image SEO integrates with other plugins and theme builder ? =
+= Does Image SEO integrates with other plugins? =
 
-We are compatible with almost every plugin including : Featured Images, WooCommerce, NextGen Photo Gallery, Responsive Photo Gallery, FooGallery, Custom Post Type Images. SEOPress, Yoast, Rankmath, Askimet, Classic Editor, JetPack, BBPress, Gutenberg, Contact form 7, Elementor, WPForms, All-in-One WP Migration, Google XML Sitemaps, WP Rocket, ACF, Regenerate Thumbnails, WooCommerce Services, Autoptimize, Loco Translate and Weglot.
-
-ImageSEO also works with every image version : – full-sized optimized image, – full-sized WebP image, – optimized thumbnails, – WebP thumbnails.
-
-= Image metadata (EXIF / IPTC) and SEO =
-
-EXIF stands for Exchangeable image file format. EXIF (and/or IPTC data) is a file structure format used by digital cameras to store various information in pictures or images. Image metadata can strongly impact your SEO. It helps Google robots to crawl and understand your content. Image SEO only update alt tags and media names.
-
-= Does image SEO improve user experience ? =
-
-Alt texts are necessary for visually impaired users. It’s therefore really important to fill out your alternative texts with relevant content. Our plugin will do the most part of the job, but sometimes it is necessary to manually modify some alt texts to be perfectly friendly for your users with special needs.
+We are compatible with almost every plugin including : Featured Images, WooCommerce, NextGen Photo Gallery, Responsive Photo Gallery, FooGallery, Custom Post Type Images. ImageSEO also works with every image version : – full-sized optimized image, – full-sized WebP image, – optimized thumbnails, – WebP thumbnails.
 
 = Is Image SEO available in my language? =
 
-Image SEO currently supports English, French and Spanish. However, the alt texts and names that we provide are available in every language.
+Image SEO currently supports English and French.
 To help us translate Image SEO in your language, contact us
-
 
 == Changelog ==
 
-= 1.2.10 (08-02-2020) =
+= 1.2.11 (06-25-2020) =
+- Improved: The bulk process. It is possible to quit your browser
+- Changed: The manual generation of a social image is no longer a background process.
+
+
+= 1.2.10 (04-02-2020) =
 - Bugfix: Fix parser to insert pinterest metas
 - Bugfix: Sanitize title of filenames to avoid spaces
 

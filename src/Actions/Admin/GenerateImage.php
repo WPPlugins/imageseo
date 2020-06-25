@@ -14,6 +14,7 @@ class GenerateImage
     {
         $this->optionServices = imageseo_get_service('Option');
         $this->imageSocialService = imageseo_get_service('ImageSocial');
+        $this->generateImageSocialService = imageseo_get_service('GenerateImageSocial');
         $this->process = new GenerateImageBackgroundProcess();
     }
 
@@ -40,9 +41,7 @@ class GenerateImage
         }
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error([
-                'code' => 'not_authorized',
-            ]);
+            wp_redirect($redirectUrl);
             exit;
         }
 
@@ -50,11 +49,6 @@ class GenerateImage
         $redirectUrl = admin_url('edit.php');
         if ('post' !== $postType) {
             $redirectUrl .= '?post_type=' . $postType;
-        }
-
-        $limitExcedeed = imageseo_get_service('UserInfo')->hasLimitExcedeed();
-        if ($limitExcedeed) {
-            wp_redirect($redirectUrl);
         }
 
         if (!isset($_GET['post_id'])) {
@@ -69,13 +63,7 @@ class GenerateImage
             return;
         }
 
-        $this->imageSocialService->setCurrentProcess($post->ID);
-
-        $this->process->push_to_queue([
-            'id' => $post->ID,
-        ]);
-
-        $this->process->save()->dispatch();
+        $this->generateImageSocialService->prepare($post->ID);
 
         wp_redirect($redirectUrl);
     }
