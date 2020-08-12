@@ -4,27 +4,31 @@ namespace ImageSeo\Client;
 
 use ImageSeo\Client\HttpClient\ClientInterface;
 use ImageSeo\Client\HttpClient\CurlClient;
+use ImageSeo\Client\Resources;
 
+/**
+ * @package ImageSeo\Client
+ */
 class Client
 {
     use Resources;
 
     /**
-     * ImageSeo API Key.
+     * ImageSeo API Key
      *
      * @var string
      */
     protected $apiKey;
 
     /**
-     * Options for client.
+     * Options for client
      *
      * @var array
      */
     protected $options;
 
     /**
-     * Http Client.
+     * Http Client
      *
      * @var ClientInterface
      */
@@ -32,9 +36,8 @@ class Client
 
     /**
      * Client constructor.
-     *
-     * @param string $apiKey  your ImageSeo API key
-     * @param array  $options an array of options, currently only "host" is implemented
+     * @param string    $apiKey     your ImageSeo API key
+     * @param array     $options    an array of options, currently only "host" is implemented
      */
     public function __construct($apiKey, $options = [])
     {
@@ -42,21 +45,21 @@ class Client
         $options['apiKey'] = $apiKey;
         $this
             ->setHttpClient(null, [
-                'Authorization:' . $this->apiKey,
+                'Authorization:' . $this->apiKey
             ])
             ->setOptions($options)
             ->loadResources();
     }
 
     /**
-     * Default options values.
+     * Default options values
      *
      * @return array
      */
     public function defaultOptions()
     {
         return [
-            'host'  => 'https://api.imageseo.io',
+            'host'  => 'https://api.imageseo.io'
         ];
     }
 
@@ -70,26 +73,23 @@ class Client
 
     /**
      * @param array $options
-     *
      * @return $this
      */
     public function setOptions($options)
     {
         // merging default options with user options
         $this->options = array_merge($this->defaultOptions(), $options);
-
         return $this;
     }
 
     /**
-     * @param ClientInterface|null $httpClient
-     * @param string|null          $customHeader
-     *
+     * @param null|ClientInterface $httpClient
+     * @param null|string $customHeader
      * @return $this
      */
     public function setHttpClient($httpClient = null, $defaultHeaders = [])
     {
-        if (null === $httpClient) {
+        if ($httpClient === null) {
             $httpClient = new CurlClient([], $defaultHeaders);
         }
 
