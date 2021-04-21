@@ -1,0 +1,1807 @@
+img {
+  border: 0;
+}
+
+/**
+Use a better box model (opinionated).
+*/
+
+#wrap-imageseo *,
+#wrap-imageseo *::before,
+#wrap-imageseo *::after {
+    box-sizing: border-box;
+  }
+
+/**
+Use a more readable tab size (opinionated).
+*/
+
+#wrap-imageseo :root {
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+       tab-size: 4;
+  }
+
+/**
+1. Correct the line height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+*/
+
+#wrap-imageseo html {
+    line-height: 1.15; /* 1 */
+    -webkit-text-size-adjust: 100%; /* 2 */
+  }
+
+/**
+Remove the margin in all browsers.
+*/
+
+#wrap-imageseo body {
+    margin: 0;
+  }
+
+/**
+Improve consistency of default fonts in all browsers. (https://github.com/sindresorhus/modern-normalize/issues/3)
+*/
+
+#wrap-imageseo body {
+    font-family:
+		system-ui,
+		-apple-system, /* Firefox supports this but not yet `system-ui` */
+		'Segoe UI',
+		Roboto,
+		Helvetica,
+		Arial,
+		sans-serif,
+		'Apple Color Emoji',
+		'Segoe UI Emoji';
+  }
+
+/**
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+*/
+
+#wrap-imageseo hr {
+    height: 0; /* 1 */
+    color: inherit; /* 2 */
+  }
+
+/**
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+#wrap-imageseo abbr[title] {
+    -webkit-text-decoration: underline dotted;
+            text-decoration: underline dotted;
+  }
+
+/**
+Add the correct font weight in Edge and Safari.
+*/
+
+#wrap-imageseo b,
+#wrap-imageseo strong {
+    font-weight: bolder;
+  }
+
+/**
+1. Improve consistency of default fonts in all browsers. (https://github.com/sindresorhus/modern-normalize/issues/3)
+2. Correct the odd 'em' font sizing in all browsers.
+*/
+
+#wrap-imageseo code,
+#wrap-imageseo kbd,
+#wrap-imageseo samp,
+#wrap-imageseo pre {
+    font-family:
+		ui-monospace,
+		SFMono-Regular,
+		Consolas,
+		'Liberation Mono',
+		Menlo,
+		monospace; /* 1 */
+    font-size: 1em; /* 2 */
+  }
+
+/**
+Add the correct font size in all browsers.
+*/
+
+#wrap-imageseo small {
+    font-size: 80%;
+  }
+
+/**
+Prevent 'sub' and 'sup' elements from affecting the line height in all browsers.
+*/
+
+#wrap-imageseo sub,
+#wrap-imageseo sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+/*
+Text-level semantics
+====================
+*/
+
+#wrap-imageseo sub {
+    bottom: -0.25em;
+  }
+
+/*
+Grouping content
+================
+*/
+
+#wrap-imageseo sup {
+    top: -0.5em;
+  }
+
+/**
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+*/
+
+#wrap-imageseo table {
+    text-indent: 0; /* 1 */
+    border-color: inherit; /* 2 */
+  }
+
+/**
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+*/
+
+#wrap-imageseo button,
+#wrap-imageseo input,
+#wrap-imageseo optgroup,
+#wrap-imageseo select,
+#wrap-imageseo textarea {
+    font-family: inherit; /* 1 */
+    font-size: 100%; /* 1 */
+    line-height: 1.15; /* 1 */
+    margin: 0; /* 2 */
+  }
+
+/**
+Remove the inheritance of text transform in Edge and Firefox.
+1. Remove the inheritance of text transform in Firefox.
+*/
+
+#wrap-imageseo button,
+#wrap-imageseo select { /* 1 */
+    text-transform: none;
+  }
+
+/**
+Correct the inability to style clickable types in iOS and Safari.
+*/
+
+#wrap-imageseo button,
+#wrap-imageseo [type='button'],
+#wrap-imageseo [type='submit'] {
+    -webkit-appearance: button;
+  }
+
+/**
+Remove the padding so developers are not caught out when they zero out 'fieldset' elements in all browsers.
+*/
+
+#wrap-imageseo legend {
+    padding: 0;
+  }
+
+/**
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+#wrap-imageseo progress {
+    vertical-align: baseline;
+  }
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+#wrap-imageseo summary {
+    display: list-item;
+  }
+
+/**
+ * Removes the default spacing and border for appropriate elements.
+ */
+
+#wrap-imageseo blockquote,
+#wrap-imageseo dl,
+#wrap-imageseo dd,
+#wrap-imageseo h1,
+#wrap-imageseo h2,
+#wrap-imageseo h3,
+#wrap-imageseo h4,
+#wrap-imageseo h5,
+#wrap-imageseo h6,
+#wrap-imageseo hr,
+#wrap-imageseo figure,
+#wrap-imageseo p,
+#wrap-imageseo pre {
+    margin: 0;
+  }
+
+/**
+ * Manually forked from SUIT CSS Base: https://github.com/suitcss/base
+ * A thin layer on top of normalize.css that provides a starting point more
+ * suitable for web applications.
+ */
+
+#wrap-imageseo button {
+    background-color: transparent;
+    background-image: none;
+  }
+
+/**
+ * Work around a Firefox/IE bug where the transparent `button` background
+ * results in a loss of the default `button` focus styles.
+ */
+
+#wrap-imageseo button:focus {
+    outline: 1px dotted;
+    outline: 5px auto -webkit-focus-ring-color;
+  }
+
+/*
+Interactive
+===========
+*/
+
+#wrap-imageseo fieldset {
+    margin: 0;
+    padding: 0;
+  }
+
+/**
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to 'inherit' in Safari.
+*/
+
+#wrap-imageseo ol,
+#wrap-imageseo ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+/**
+ * 1. Use the user's configured `sans` font-family (with Tailwind's default
+ *    sans-serif font stack as a fallback) as a sane default.
+ * 2. Use Tailwind's default "normal" line-height so the user isn't forced
+ *    to override it to ensure consistency even when using the default theme.
+ */
+
+#wrap-imageseo html {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 1 */
+    line-height: 1.5; /* 2 */
+  }
+
+/**
+ * Inherit font-family and line-height from `html` so users can set them as
+ * a class directly on the `html` element.
+ */
+
+#wrap-imageseo body {
+    font-family: inherit;
+    line-height: inherit;
+  }
+
+/**
+ * 1. Prevent padding and border from affecting element width.
+ *
+ *    We used to set this in the html element and inherit from
+ *    the parent element for everything else. This caused issues
+ *    in shadow-dom-enhanced elements like <details> where the content
+ *    is wrapped by a div with box-sizing set to `content-box`.
+ *
+ *    https://github.com/mozdevs/cssremedy/issues/4
+ *
+ *
+ * 2. Allow adding a border to an element by just adding a border-width.
+ *
+ *    By default, the way the browser specifies that an element should have no
+ *    border is by setting it's border-style to `none` in the user-agent
+ *    stylesheet.
+ *
+ *    In order to easily add borders to elements by just setting the `border-width`
+ *    property, we change the default border-style for all elements to `solid`, and
+ *    use border-width to hide them instead. This way our `border` utilities only
+ *    need to set the `border-width` property instead of the entire `border`
+ *    shorthand, making our border utilities much more straightforward to compose.
+ *
+ *    https://github.com/tailwindcss/tailwindcss/pull/116
+ */
+
+#wrap-imageseo *,
+#wrap-imageseo ::before,
+#wrap-imageseo ::after {
+    box-sizing: border-box; /* 1 */
+    border-width: 0; /* 2 */
+    border-style: solid; /* 2 */
+    border-color: #e5e7eb; /* 2 */
+  }
+
+/*
+ * Ensure horizontal rules are visible by default
+ */
+
+#wrap-imageseo hr {
+    border-top-width: 1px;
+  }
+
+/**
+ * Undo the `border-style: none` reset that Normalize applies to images so that
+ * our `border-{width}` utilities have the expected effect.
+ *
+ * The Normalize reset is unnecessary for us since we default the border-width
+ * to 0 on all elements.
+ *
+ * https://github.com/tailwindcss/tailwindcss/issues/362
+ */
+
+#wrap-imageseo img {
+    border-style: solid;
+  }
+
+/**
+ * Tailwind custom reset styles
+ */
+
+#wrap-imageseo textarea {
+    resize: vertical;
+  }
+
+/**
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+#wrap-imageseo input::-webkit-input-placeholder,
+#wrap-imageseo textarea::-webkit-input-placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+/**
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+#wrap-imageseo input::-moz-placeholder,
+#wrap-imageseo textarea::-moz-placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+/**
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+#wrap-imageseo input::-ms-input-placeholder,
+#wrap-imageseo textarea::-ms-input-placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+/**
+Remove the additional ':invalid' styles in Firefox.
+See: https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737
+*/
+
+#wrap-imageseo input::placeholder,
+#wrap-imageseo textarea::placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+/**
+Restore the focus styles unset by the previous rule.
+*/
+
+#wrap-imageseo button {
+    cursor: pointer;
+  }
+
+/**
+Remove the inner border and padding in Firefox.
+*/
+
+#wrap-imageseo table {
+    border-collapse: collapse;
+  }
+
+/*
+Forms
+=====
+*/
+
+#wrap-imageseo h1,
+#wrap-imageseo h2,
+#wrap-imageseo h3,
+#wrap-imageseo h4,
+#wrap-imageseo h5,
+#wrap-imageseo h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+/**
+ * Reset links to optimize for opt-in styling instead of
+ * opt-out.
+ */
+
+#wrap-imageseo a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+/**
+ * Reset form element properties that are easy to forget to
+ * style explicitly so you don't inadvertently introduce
+ * styles that deviate from your design system. These styles
+ * supplement a partial reset that is already applied by
+ * normalize.css.
+ */
+
+#wrap-imageseo button,
+#wrap-imageseo input,
+#wrap-imageseo optgroup,
+#wrap-imageseo select,
+#wrap-imageseo textarea {
+    padding: 0;
+    line-height: inherit;
+    color: inherit;
+  }
+
+/**
+ * Use the configured 'mono' font family for elements that
+ * are expected to be rendered with a monospace font, falling
+ * back to the system monospace stack if there is no configured
+ * 'mono' font family.
+ */
+
+#wrap-imageseo pre,
+#wrap-imageseo code,
+#wrap-imageseo kbd,
+#wrap-imageseo samp {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+/**
+ * Make replaced elements `display: block` by default as that's
+ * the behavior you want almost all of the time. Inspired by
+ * CSS Remedy, with `svg` added as well.
+ *
+ * https://github.com/mozdevs/cssremedy/issues/14
+ */
+
+#wrap-imageseo img,
+#wrap-imageseo svg,
+#wrap-imageseo video,
+#wrap-imageseo canvas,
+#wrap-imageseo audio,
+#wrap-imageseo iframe,
+#wrap-imageseo embed,
+#wrap-imageseo object {
+    display: block;
+    vertical-align: middle;
+  }
+
+/**
+ * Constrain images and videos to the parent width and preserve
+ * their instrinsic aspect ratio.
+ *
+ * https://github.com/mozdevs/cssremedy/issues/14
+ */
+
+#wrap-imageseo img,
+#wrap-imageseo video {
+    max-width: 100%;
+    height: auto;
+  }
+
+/*
+Tabular data
+============
+*/
+
+#wrap-imageseo [type='text'],#wrap-imageseo [type='email'],#wrap-imageseo [type='url'],#wrap-imageseo [type='password'],#wrap-imageseo [type='number'],#wrap-imageseo [type='time'],#wrap-imageseo [multiple],#wrap-imageseo textarea,#wrap-imageseo select {
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+    background-color: #fff;
+    border-color: #6b7280;
+    border-width: 1px;
+    border-radius: 0px;
+    padding-top: 0.5rem;
+    padding-right: 0.75rem;
+    padding-bottom: 0.5rem;
+    padding-left: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+/*
+Sections
+========
+*/
+
+#wrap-imageseo [type='text']:focus, #wrap-imageseo [type='email']:focus, #wrap-imageseo [type='url']:focus, #wrap-imageseo [type='password']:focus, #wrap-imageseo [type='number']:focus, #wrap-imageseo [type='time']:focus, #wrap-imageseo [multiple]:focus, #wrap-imageseo textarea:focus, #wrap-imageseo select:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    --tw-ring-inset: var(--tw-empty,/*!*/ /*!*/);
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: #2563eb;
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+    border-color: #2563eb;
+  }
+
+/*
+Document
+========
+*/
+
+#wrap-imageseo input::-webkit-input-placeholder,#wrap-imageseo textarea::-webkit-input-placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
+
+/*! modern-normalize v1.0.0 | MIT License | https://github.com/sindresorhus/modern-normalize */
+
+#wrap-imageseo input::-moz-placeholder,#wrap-imageseo textarea::-moz-placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
+
+/*! tailwindcss v2.0.4 | MIT License | https://tailwindcss.com */
+
+#wrap-imageseo input::-ms-input-placeholder,#wrap-imageseo textarea::-ms-input-placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
+
+#wrap-imageseo input::placeholder,#wrap-imageseo textarea::placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
+
+#wrap-imageseo select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+    -webkit-print-color-adjust: exact;
+            color-adjust: exact;
+  }
+
+#wrap-imageseo [multiple] {
+    background-image: initial;
+    background-position: initial;
+    background-repeat: unset;
+    background-size: initial;
+    padding-right: 0.75rem;
+    -webkit-print-color-adjust: unset;
+            color-adjust: unset;
+  }
+
+#wrap-imageseo [type='checkbox'],#wrap-imageseo [type='radio'] {
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+            color-adjust: exact;
+    display: inline-block;
+    vertical-align: middle;
+    background-origin: border-box;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+    flex-shrink: 0;
+    height: 1rem;
+    width: 1rem;
+    color: #2563eb;
+    background-color: #fff;
+    border-color: #6b7280;
+    border-width: 1px;
+  }
+
+#wrap-imageseo [type='checkbox'] {
+    border-radius: 0px;
+  }
+
+#wrap-imageseo [type='radio'] {
+    border-radius: 100%;
+  }
+
+#wrap-imageseo [type='checkbox']:focus,#wrap-imageseo [type='radio']:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    --tw-ring-inset: var(--tw-empty,/*!*/ /*!*/);
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: #2563eb;
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  }
+
+#wrap-imageseo [type='checkbox']:checked,#wrap-imageseo [type='radio']:checked {
+    border-color: transparent;
+    background-color: currentColor;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+#wrap-imageseo [type='checkbox']:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+  }
+
+#wrap-imageseo [type='radio']:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+  }
+
+#wrap-imageseo [type='checkbox']:checked:hover,#wrap-imageseo [type='checkbox']:checked:focus,#wrap-imageseo [type='radio']:checked:hover,#wrap-imageseo [type='radio']:checked:focus {
+    border-color: transparent;
+    background-color: currentColor;
+  }
+
+#wrap-imageseo [type='checkbox']:indeterminate {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
+    border-color: transparent;
+    background-color: currentColor;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+#wrap-imageseo [type='checkbox']:indeterminate:hover,#wrap-imageseo [type='checkbox']:indeterminate:focus {
+    border-color: transparent;
+    background-color: currentColor;
+  }
+
+#wrap-imageseo [type='file'] {
+    background: unset;
+    border-color: inherit;
+    border-width: 0;
+    border-radius: 0;
+    padding: 0;
+    font-size: unset;
+    line-height: inherit;
+  }
+
+#wrap-imageseo [type='file']:focus {
+    outline: 1px auto -webkit-focus-ring-color;
+  }
+
+#wrap-imageseo .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+#wrap-imageseo .bg-white {
+    --tw-bg-opacity: 1;
+    background-color: rgba(255, 255, 255, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-gray-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(249, 250, 251, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-gray-200 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(229, 231, 235, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-red-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(254, 242, 242, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-yellow-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(255, 251, 235, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-yellow-600 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(217, 119, 6, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-green-100 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(209, 250, 229, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-green-200 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(167, 243, 208, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-green-500 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(16, 185, 129, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-blue-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(239, 246, 255, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-blue-200 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(191, 219, 254, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-blue-500 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(59, 130, 246, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-blue-600 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(37, 99, 235, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .bg-indigo-600 {
+    --tw-bg-opacity: 1;
+    background-color: rgba(79, 70, 229, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .hover\:bg-gray-100:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgba(243, 244, 246, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .hover\:bg-yellow-700:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgba(180, 83, 9, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .hover\:bg-blue-700:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgba(29, 78, 216, var(--tw-bg-opacity));
+  }
+
+#wrap-imageseo .border-transparent {
+    border-color: transparent;
+  }
+
+#wrap-imageseo .border-gray-300 {
+    --tw-border-opacity: 1;
+    border-color: rgba(209, 213, 219, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .border-red-400 {
+    --tw-border-opacity: 1;
+    border-color: rgba(248, 113, 113, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .border-yellow-400 {
+    --tw-border-opacity: 1;
+    border-color: rgba(251, 191, 36, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .border-green-200 {
+    --tw-border-opacity: 1;
+    border-color: rgba(167, 243, 208, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .border-green-300 {
+    --tw-border-opacity: 1;
+    border-color: rgba(110, 231, 183, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .border-blue-400 {
+    --tw-border-opacity: 1;
+    border-color: rgba(96, 165, 250, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .border-blue-500 {
+    --tw-border-opacity: 1;
+    border-color: rgba(59, 130, 246, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .focus\:border-gray-900:focus {
+    --tw-border-opacity: 1;
+    border-color: rgba(17, 24, 39, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .focus\:border-indigo-500:focus {
+    --tw-border-opacity: 1;
+    border-color: rgba(99, 102, 241, var(--tw-border-opacity));
+  }
+
+#wrap-imageseo .rounded {
+    border-radius: 0.25rem;
+  }
+
+#wrap-imageseo .rounded-md {
+    border-radius: 0.375rem;
+  }
+
+#wrap-imageseo .rounded-lg {
+    border-radius: 0.5rem;
+  }
+
+#wrap-imageseo .rounded-full {
+    border-radius: 9999px;
+  }
+
+#wrap-imageseo .rounded-r-md {
+    border-top-right-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+  }
+
+#wrap-imageseo .rounded-l-md {
+    border-top-left-radius: 0.375rem;
+    border-bottom-left-radius: 0.375rem;
+  }
+
+#wrap-imageseo .border-2 {
+    border-width: 2px;
+  }
+
+#wrap-imageseo .border {
+    border-width: 1px;
+  }
+
+#wrap-imageseo .border-b-2 {
+    border-bottom-width: 2px;
+  }
+
+#wrap-imageseo .border-l-4 {
+    border-left-width: 4px;
+  }
+
+#wrap-imageseo .border-r {
+    border-right-width: 1px;
+  }
+
+#wrap-imageseo .border-b {
+    border-bottom-width: 1px;
+  }
+
+#wrap-imageseo .cursor-pointer {
+    cursor: pointer;
+  }
+
+#wrap-imageseo .block {
+    display: block;
+  }
+
+#wrap-imageseo .inline-block {
+    display: inline-block;
+  }
+
+#wrap-imageseo .inline {
+    display: inline;
+  }
+
+#wrap-imageseo .flex {
+    display: flex;
+  }
+
+#wrap-imageseo .inline-flex {
+    display: inline-flex;
+  }
+
+#wrap-imageseo .table {
+    display: table;
+  }
+
+#wrap-imageseo .grid {
+    display: grid;
+  }
+
+#wrap-imageseo .flex-col {
+    flex-direction: column;
+  }
+
+#wrap-imageseo .items-center {
+    align-items: center;
+  }
+
+#wrap-imageseo .items-stretch {
+    align-items: stretch;
+  }
+
+#wrap-imageseo .justify-center {
+    justify-content: center;
+  }
+
+#wrap-imageseo .flex-1 {
+    flex: 1 1 0%;
+  }
+
+#wrap-imageseo .flex-grow {
+    flex-grow: 1;
+  }
+
+#wrap-imageseo .flex-shrink-0 {
+    flex-shrink: 0;
+  }
+
+#wrap-imageseo .font-medium {
+    font-weight: 500;
+  }
+
+#wrap-imageseo .font-bold {
+    font-weight: 700;
+  }
+
+#wrap-imageseo .h-2 {
+    height: 0.5rem;
+  }
+
+#wrap-imageseo .h-3 {
+    height: 0.75rem;
+  }
+
+#wrap-imageseo .h-4 {
+    height: 1rem;
+  }
+
+#wrap-imageseo .h-5 {
+    height: 1.25rem;
+  }
+
+#wrap-imageseo .h-6 {
+    height: 1.5rem;
+  }
+
+#wrap-imageseo .h-16 {
+    height: 4rem;
+  }
+
+#wrap-imageseo .h-full {
+    height: 100%;
+  }
+
+#wrap-imageseo .text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+#wrap-imageseo .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+#wrap-imageseo .text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+#wrap-imageseo .text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+#wrap-imageseo .text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+#wrap-imageseo .leading-6 {
+    line-height: 1.5rem;
+  }
+
+#wrap-imageseo .my-2 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+#wrap-imageseo .my-4 {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+#wrap-imageseo .mx-4 {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+#wrap-imageseo .mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+#wrap-imageseo .mt-1 {
+    margin-top: 0.25rem;
+  }
+
+#wrap-imageseo .mb-1 {
+    margin-bottom: 0.25rem;
+  }
+
+#wrap-imageseo .mt-2 {
+    margin-top: 0.5rem;
+  }
+
+#wrap-imageseo .mr-2 {
+    margin-right: 0.5rem;
+  }
+
+#wrap-imageseo .mb-2 {
+    margin-bottom: 0.5rem;
+  }
+
+#wrap-imageseo .ml-2 {
+    margin-left: 0.5rem;
+  }
+
+#wrap-imageseo .ml-3 {
+    margin-left: 0.75rem;
+  }
+
+#wrap-imageseo .mt-4 {
+    margin-top: 1rem;
+  }
+
+#wrap-imageseo .mr-4 {
+    margin-right: 1rem;
+  }
+
+#wrap-imageseo .mb-4 {
+    margin-bottom: 1rem;
+  }
+
+#wrap-imageseo .ml-4 {
+    margin-left: 1rem;
+  }
+
+#wrap-imageseo .mt-5 {
+    margin-top: 1.25rem;
+  }
+
+#wrap-imageseo .mt-6 {
+    margin-top: 1.5rem;
+  }
+
+#wrap-imageseo .mb-6 {
+    margin-bottom: 1.5rem;
+  }
+
+#wrap-imageseo .mr-8 {
+    margin-right: 2rem;
+  }
+
+#wrap-imageseo .mb-8 {
+    margin-bottom: 2rem;
+  }
+
+#wrap-imageseo .mt-10 {
+    margin-top: 2.5rem;
+  }
+
+#wrap-imageseo .-mt-1 {
+    margin-top: -0.25rem;
+  }
+
+#wrap-imageseo .-mt-2 {
+    margin-top: -0.5rem;
+  }
+
+#wrap-imageseo .-ml-px {
+    margin-left: -1px;
+  }
+
+#wrap-imageseo .max-w-2xl {
+    max-width: 42rem;
+  }
+
+#wrap-imageseo .max-w-4xl {
+    max-width: 56rem;
+  }
+
+#wrap-imageseo .max-w-5xl {
+    max-width: 64rem;
+  }
+
+#wrap-imageseo .opacity-0 {
+    opacity: 0;
+  }
+
+#wrap-imageseo .opacity-100 {
+    opacity: 1;
+  }
+
+#wrap-imageseo .focus\:outline-none:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+#wrap-imageseo .overflow-hidden {
+    overflow: hidden;
+  }
+
+#wrap-imageseo .p-1 {
+    padding: 0.25rem;
+  }
+
+#wrap-imageseo .p-2 {
+    padding: 0.5rem;
+  }
+
+#wrap-imageseo .p-4 {
+    padding: 1rem;
+  }
+
+#wrap-imageseo .p-6 {
+    padding: 1.5rem;
+  }
+
+#wrap-imageseo .py-1 {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+#wrap-imageseo .py-2 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+#wrap-imageseo .px-2 {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+#wrap-imageseo .px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+#wrap-imageseo .py-4 {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+#wrap-imageseo .px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+#wrap-imageseo .py-5 {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+#wrap-imageseo .py-6 {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+#wrap-imageseo .px-16 {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+#wrap-imageseo .pb-2 {
+    padding-bottom: 0.5rem;
+  }
+
+#wrap-imageseo .pb-4 {
+    padding-bottom: 1rem;
+  }
+
+#wrap-imageseo .pr-16 {
+    padding-right: 4rem;
+  }
+
+#wrap-imageseo .pointer-events-none {
+    pointer-events: none;
+  }
+
+#wrap-imageseo .fixed {
+    position: fixed;
+  }
+
+#wrap-imageseo .absolute {
+    position: absolute;
+  }
+
+#wrap-imageseo .relative {
+    position: relative;
+  }
+
+#wrap-imageseo .sticky {
+    position: -webkit-sticky;
+    position: sticky;
+  }
+
+#wrap-imageseo .inset-0 {
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    left: 0px;
+  }
+
+#wrap-imageseo .top-16 {
+    top: 4rem;
+  }
+
+#wrap-imageseo * {
+    --tw-shadow: 0 0 #0000;
+  }
+
+#wrap-imageseo .shadow-sm {
+    --tw-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+
+#wrap-imageseo .shadow {
+    --tw-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+
+#wrap-imageseo .shadow-none {
+    --tw-shadow: 0 0 #0000;
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+
+#wrap-imageseo * {
+    --tw-ring-inset: var(--tw-empty,/*!*/ /*!*/);
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: rgba(59, 130, 246, 0.5);
+    --tw-ring-offset-shadow: 0 0 #0000;
+    --tw-ring-shadow: 0 0 #0000;
+  }
+
+#wrap-imageseo .ring-0 {
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  }
+
+#wrap-imageseo .focus\:ring-2:focus {
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  }
+
+#wrap-imageseo .focus\:ring-offset-2:focus {
+    --tw-ring-offset-width: 2px;
+  }
+
+#wrap-imageseo .focus\:ring-gray-900:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgba(17, 24, 39, var(--tw-ring-opacity));
+  }
+
+#wrap-imageseo .focus\:ring-yellow-500:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgba(245, 158, 11, var(--tw-ring-opacity));
+  }
+
+#wrap-imageseo .focus\:ring-blue-500:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgba(59, 130, 246, var(--tw-ring-opacity));
+  }
+
+#wrap-imageseo .focus\:ring-indigo-500:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgba(99, 102, 241, var(--tw-ring-opacity));
+  }
+
+#wrap-imageseo .text-center {
+    text-align: center;
+  }
+
+#wrap-imageseo .text-black {
+    --tw-text-opacity: 1;
+    color: rgba(0, 0, 0, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-white {
+    --tw-text-opacity: 1;
+    color: rgba(255, 255, 255, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-gray-200 {
+    --tw-text-opacity: 1;
+    color: rgba(229, 231, 235, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-gray-400 {
+    --tw-text-opacity: 1;
+    color: rgba(156, 163, 175, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-gray-500 {
+    --tw-text-opacity: 1;
+    color: rgba(107, 114, 128, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-gray-700 {
+    --tw-text-opacity: 1;
+    color: rgba(55, 65, 81, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-gray-900 {
+    --tw-text-opacity: 1;
+    color: rgba(17, 24, 39, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-red-400 {
+    --tw-text-opacity: 1;
+    color: rgba(248, 113, 113, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-red-700 {
+    --tw-text-opacity: 1;
+    color: rgba(185, 28, 28, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-yellow-400 {
+    --tw-text-opacity: 1;
+    color: rgba(251, 191, 36, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-yellow-700 {
+    --tw-text-opacity: 1;
+    color: rgba(180, 83, 9, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-blue-400 {
+    --tw-text-opacity: 1;
+    color: rgba(96, 165, 250, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-blue-500 {
+    --tw-text-opacity: 1;
+    color: rgba(59, 130, 246, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-blue-900 {
+    --tw-text-opacity: 1;
+    color: rgba(30, 58, 138, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-indigo-500 {
+    --tw-text-opacity: 1;
+    color: rgba(99, 102, 241, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .text-indigo-600 {
+    --tw-text-opacity: 1;
+    color: rgba(79, 70, 229, var(--tw-text-opacity));
+  }
+
+#wrap-imageseo .italic {
+    font-style: italic;
+  }
+
+#wrap-imageseo .uppercase {
+    text-transform: uppercase;
+  }
+
+#wrap-imageseo .underline {
+    text-decoration: underline;
+  }
+
+#wrap-imageseo .whitespace-nowrap {
+    white-space: nowrap;
+  }
+
+#wrap-imageseo .w-3 {
+    width: 0.75rem;
+  }
+
+#wrap-imageseo .w-4 {
+    width: 1rem;
+  }
+
+#wrap-imageseo .w-5 {
+    width: 1.25rem;
+  }
+
+#wrap-imageseo .w-6 {
+    width: 1.5rem;
+  }
+
+#wrap-imageseo .w-11 {
+    width: 2.75rem;
+  }
+
+#wrap-imageseo .w-16 {
+    width: 4rem;
+  }
+
+#wrap-imageseo .w-1\/2 {
+    width: 50%;
+  }
+
+#wrap-imageseo .w-5\/12 {
+    width: 41.666667%;
+  }
+
+#wrap-imageseo .w-7\/12 {
+    width: 58.333333%;
+  }
+
+#wrap-imageseo .w-full {
+    width: 100%;
+  }
+
+#wrap-imageseo .focus-within\:z-10:focus-within {
+    z-index: 10;
+  }
+
+#wrap-imageseo .gap-4 {
+    gap: 1rem;
+  }
+
+#wrap-imageseo .gap-6 {
+    gap: 1.5rem;
+  }
+
+#wrap-imageseo .gap-16 {
+    gap: 4rem;
+  }
+
+#wrap-imageseo .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+#wrap-imageseo .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+#wrap-imageseo .grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+#wrap-imageseo .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+#wrap-imageseo .col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+#wrap-imageseo .col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+#wrap-imageseo .transform {
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
+    --tw-rotate: 0;
+    --tw-skew-x: 0;
+    --tw-skew-y: 0;
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    -webkit-transform: translateX(var(--tw-translate-x)) translateY(var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+            transform: translateX(var(--tw-translate-x)) translateY(var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
+#wrap-imageseo .translate-x-0 {
+    --tw-translate-x: 0px;
+  }
+
+#wrap-imageseo .translate-x-5 {
+    --tw-translate-x: 1.25rem;
+  }
+
+#wrap-imageseo .transition {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, -webkit-transform;
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, -webkit-transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+#wrap-imageseo .transition-colors {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+#wrap-imageseo .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+#wrap-imageseo .ease-in {
+    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  }
+
+#wrap-imageseo .ease-out {
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+#wrap-imageseo .ease-in-out {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+#wrap-imageseo .duration-100 {
+    transition-duration: 100ms;
+  }
+
+#wrap-imageseo .duration-200 {
+    transition-duration: 200ms;
+  }
+
+@-webkit-keyframes spin {
+    to {
+      -webkit-transform: rotate(360deg);
+              transform: rotate(360deg);
+    }
+  }
+
+@keyframes spin {
+    to {
+      -webkit-transform: rotate(360deg);
+              transform: rotate(360deg);
+    }
+  }
+
+@-webkit-keyframes ping {
+    75%, 100% {
+      -webkit-transform: scale(2);
+              transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+@keyframes ping {
+    75%, 100% {
+      -webkit-transform: scale(2);
+              transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+@-webkit-keyframes pulse {
+    50% {
+      opacity: .5;
+    }
+  }
+
+@keyframes pulse {
+    50% {
+      opacity: .5;
+    }
+  }
+
+@-webkit-keyframes bounce {
+    0%, 100% {
+      -webkit-transform: translateY(-25%);
+              transform: translateY(-25%);
+      -webkit-animation-timing-function: cubic-bezier(0.8,0,1,1);
+              animation-timing-function: cubic-bezier(0.8,0,1,1);
+    }
+
+    50% {
+      -webkit-transform: none;
+              transform: none;
+      -webkit-animation-timing-function: cubic-bezier(0,0,0.2,1);
+              animation-timing-function: cubic-bezier(0,0,0.2,1);
+    }
+  }
+
+@keyframes bounce {
+    0%, 100% {
+      -webkit-transform: translateY(-25%);
+              transform: translateY(-25%);
+      -webkit-animation-timing-function: cubic-bezier(0.8,0,1,1);
+              animation-timing-function: cubic-bezier(0.8,0,1,1);
+    }
+
+    50% {
+      -webkit-transform: none;
+              transform: none;
+      -webkit-animation-timing-function: cubic-bezier(0,0,0.2,1);
+              animation-timing-function: cubic-bezier(0,0,0.2,1);
+    }
+  }
+
+@keyframes imageseo-rotation {
+  from {
+    transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(359deg);
+    -webkit-transform: rotate(359deg);
+  }
+}
+
+@-webkit-keyframes imageseo-rotation {
+  from {
+    transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(359deg);
+    -webkit-transform: rotate(359deg);
+  }
+}
+
+.imageseo-media--open-graph {
+  width: 1200px;
+  height: 630px;
+}
+
+.imageseo-media--pinterest {
+  width: 1000px;
+  height: 1500px;
+}
+
+.imageseo-media--instagram {
+  width: 1080px;
+  height: 1920px;
+}
+
+.imageseo-media--instagram-square {
+  width: 1000px;
+  height: 1000px;
+}
+
+.imageseo-media--pinterest,
+.imageseo-media--instagram {
+  flex-direction: column !important;
+}
+
+.imageseo-media__container {
+  display: flex;
+}
+
+.imageseo-media__container__image {
+  flex: 2;
+}
+
+.imageseo-media__container__content {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.imageseo-media__container__content--center {
+  justify-content: center;
+}
+
+.imageseo-media__container__content--center .imageseo-media__content__stars {
+  margin-top: initial;
+}
+
+.imageseo-media__container__content--bottom {
+  justify-content: flex-end;
+}
+
+.imageseo-media__container__content--bottom .imageseo-media__content__stars {
+  margin-top: initial;
+}
+
+.imageseo-media__container--open-graph {
+  width: 1200px;
+  height: 630px;
+}
+
+.imageseo-media__container--pinterest {
+  width: 1000px;
+  height: 1500px;
+}
+
+.imageseo-media__container--instagram {
+  width: 1080px;
+  height: 1920px;
+}
+
+.imageseo-media__container--instagram-square {
+  width: 1000px;
+  height: 1000px;
+}
+
+.imageseo-media__layout--card-left {
+  flex-direction: row;
+}
+
+.imageseo-media__layout--card-right {
+  flex-direction: row-reverse;
+}
+
+.imageseo-media__content__title {
+  font-size: 30px;
+  color: #000;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+.imageseo-media__content__logo {
+  max-height: 40px;
+  height: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: left;
+     object-position: left;
+  margin-bottom: 10px;
+}
+
+.imageseo-media__content__sub-title {
+  font-size: 20px;
+  color: #000;
+  line-height: 1.5;
+  padding-top: 15px;
+}
+
+.imageseo-media__content__sub-title-two {
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 17px;
+  line-height: 1.5;
+  padding-top: 5px;
+}
+
+.imageseo-media__content__avatar {
+  max-height: 50px;
+  width: 50px;
+  height: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: left;
+     object-position: left;
+  margin-top: auto;
+  border-radius: 50px;
+}
+
+.imageseo-media__content__stars {
+  margin-top: auto;
+}
+
+.imageseo-media__content__stars svg {
+  margin-right: 5px;
+}
+
+@media (min-width: 640px) {
+  .sm\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .sm\:p-6 {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+}
+
+@media (min-width: 1024px) {
+}
+
+@media (min-width: 1280px) {
+}
+
+@media (min-width: 1536px) {
+}
+

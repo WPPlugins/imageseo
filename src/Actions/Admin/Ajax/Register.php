@@ -22,7 +22,7 @@ class Register
             exit;
         }
 
-        if (!isset($_POST['email']) || !isset($_POST['password'])) {
+        if (!isset($_POST['email'], $_POST['password'], $_POST['lastname'], $_POST['firstname'])) {
             wp_send_json_error([
                 'code' => 'missing_parameters',
             ]);
@@ -33,7 +33,11 @@ class Register
         $password = (string) $_POST['password'];
 
         try {
-            $newUser = imageseo_get_service('Register')->register($email, $password);
+            $newUser = imageseo_get_service('Register')->register($email, $password, [
+                'firstname'    => sanitize_text_field($_POST['firstname']),
+                'lastname'     => sanitize_text_field($_POST['lastname']),
+                'newsletters'  => isset($_POST['newsletters']) && 'true' === $_POST['newsletters'],
+            ]);
         } catch (\Exception $e) {
             wp_send_json_error([
                 'code' => 'unknown_error',

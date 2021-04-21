@@ -1,10 +1,10 @@
 ===  Image SEO Optimizer - auto images alt text, name and open graph tag - WooCommerce friendly ===
 Contributors: gmulti
 Tags: image seo, alt, alt text, open graph, seo
-Requires at least: 4.8+
-Tested up to: 5.6
+Requires at least: 5.0+
+Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: v1.3.2
+Stable tag: v2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,11 @@ Image SEO is free for small websites (10 images optimization every month).We hav
 
 If you want to learn about everything about Image SEO have a look at our site. We have [ultimate guides about image SEO optimization](https://imageseo.io/images-seo-optimization/), Alternative texts, EXIF Data, Figure and Figcaption, image compression and loading-time, Title text and Title tag, Legend, srcset attribute, responsive images, Lazy load, image sitemaps, etc, etc.
 
+
+=== BE CAREFUL: PREPARE A BACKUP ===
+Renaming (or moving) files is a dangerous process. Before doing anything in bulk, try renaming your files on by one, then check if the references (in your pages) have been updated properly. The renaming can't cover all use cases, as some plugins are unfortunately using unconventional ways to encode the usage of the files. Therefore, **it is absolutely necessary to backup your files and database** in order to enjoy this plugin at its full extent.
+
+
 * Support and Updates
 
 Bilder optimieren ; Suchmaschinenoptimierung ; Posicionamiento en buscadores;  optimización en motores de búsqueda ; Optimizar imágenes para los motores de búsqueda
@@ -135,7 +140,12 @@ To help us translate Image SEO in your language, contact us
 
 == Changelog ==
 
-= 1.3.2 (02-22-2020) =
+= 2.0.0 (04-19-2021) =
+- New: Complete redesign of the UI/UX
+- New: Removed aliases and added real file renaming.
+- Improved: Bulk performance
+
+= 1.3.2 (02-22-2021) =
 - New: Creation of a new more efficient bulk process
 - Bugfix: Undefined index on social media head
 

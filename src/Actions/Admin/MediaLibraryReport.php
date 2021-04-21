@@ -12,7 +12,7 @@ class MediaLibraryReport
 {
     public function __construct()
     {
-        $this->renameFileService = imageseo_get_service('RenameFile');
+        $this->generateFilename = imageseo_get_service('GenerateFilename');
         $this->reportImageService = imageseo_get_service('ReportImage');
         $this->altService = imageseo_get_service('Alt');
     }
@@ -22,32 +22,8 @@ class MediaLibraryReport
         if (!imageseo_allowed()) {
             return;
         }
-        add_action('add_meta_boxes', [$this, 'renameMetabox']);
-        add_action('admin_post_imageseo_generate_alt', [$this, 'adminPostGenerateAlt']);
-        add_action('admin_post_imageseo_rename_attachment', [$this, 'adminPostRenameAttachment']);
-    }
-
-    public function renameMetabox()
-    {
-        add_meta_box('imageseo_filename', 'Filename by ImageSEO', [$this, 'attachmentFields'], 'attachment', 'side', 'high');
-    }
-
-    public function attachmentFields($post)
-    {
-        $filenameByImageSEO = $this->renameFileService->getFilenameByImageSEOWithAttachmentId($post->ID);
-
-        $data = ['url' => ''];
-        if (!empty($filenameByImageSEO)) {
-            $data = $this->renameFileService->getFilenameDataImageSEOWithAttachmentId($post->ID, $filenameByImageSEO);
-		}
-		if(empty($data['url'])){
-			return;
-		}
-
-		?>
-    		<input type="text" readonly class="widefat"  value="<?php echo $data['filename_without_extension'] . '.' . $data['extension']; ?>" />
-		    <a target="_blank" href="<?php echo $data['url']; ?>"><?php _e('View image', 'imageseo'); ?></a>
-        <?php
+        add_action('admin_post_imageseo_generate_alt', [$this, 'generateAlt']);
+        add_action('admin_post_imageseo_rename_attachment', [$this, 'renameFile']);
     }
 
     /**
@@ -58,11 +34,16 @@ class MediaLibraryReport
         if ('GET' === $_SERVER['REQUEST_METHOD']) {
             return (int) $_GET['attachment_id'];
         } elseif ('POST' === $_SERVER['REQUEST_METHOD']) {
-            return(int) $_POST['attachment_id'];
+            return (int) $_POST['attachment_id'];
         }
     }
 
-    public function adminPostGenerateAlt()
+    /**
+     * @since 2.0
+     *
+     * @return void
+     */
+    public function generateAlt()
     {
         $redirectUrl = admin_url('post.php?post=' . $this->getAttachmentId() . '&action=edit');
 
@@ -80,7 +61,12 @@ class MediaLibraryReport
         wp_redirect($redirectUrl);
     }
 
-    public function adminPostRenameAttachment()
+    /**
+     * @since 2.0
+     *
+     * @return void
+     */
+    public function renameFile()
     {
         $redirectUrl = admin_url('post.php?post=' . $this->getAttachmentId() . '&action=edit');
 
@@ -99,16 +85,16 @@ class MediaLibraryReport
         $this->reportImageService->generateReportByAttachmentId($attachmentId);
 
         try {
-            $filename = $this->renameFileService->getNameFileWithAttachmentId($attachmentId);
+            $filename = $this->generateFilename->generateFilenameForAttachmentId($attachmentId);
         } catch (NoRenameFile $e) {
             wp_redirect($redirectUrl);
 
             return;
         }
 
-        $extension = $this->renameFileService->getExtensionFilenameByAttachmentId($attachmentId);
+        $extension = $this->generateFilename->getExtensionFilenameByAttachmentId($attachmentId);
 
-        $this->renameFileService->updateFilename($attachmentId, sprintf('%s.%s', $filename, $extension));
+        imageseo_get_service('UpdateFile')->updateFilename($attachmentId, sprintf('%s.%s', $filename, $extension));
         wp_redirect($redirectUrl);
     }
 }
