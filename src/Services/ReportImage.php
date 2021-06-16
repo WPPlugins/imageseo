@@ -42,6 +42,65 @@ class ReportImage
      *
      * @return array
      */
+    public function generateReportByAttachmentIdForNextGen($attachmentId, $query = [], $language = null)
+    {
+        $storage = \C_Gallery_Storage::get_instance();
+
+        $filePath = $storage->get_image_abspath($attachmentId);
+        $metadata = getimagesize($filePath);
+        $language = null === $language ? $this->optionService->getOption('default_language_ia') : $language;
+
+        if (!isset($metadata['mime']) || false === strpos($metadata['mime'], 'image')) {
+            return;
+        }
+
+        $reportImages = $this->clientService->getClient()->getResource('ImageReports', $query);
+
+        if (file_exists($filePath)) {
+            try {
+                $result = $reportImages->generateReportFromFile([
+                    'lang'     => $language,
+                    'filePath' => $filePath,
+                    'width'    => (is_array($metadata) && !empty($metadata)) ? $metadata[0] : '',
+                    'height'   => (is_array($metadata) && !empty($metadata)) ? $metadata[1] : '',
+                ], $query);
+            } catch (\Exception $e) {
+                $result = $reportImages->generateReportFromUrl([
+                    'lang'     => $language,
+                    'src'      => $storage->get_image_url($attachmentId),
+                    'width'    => (is_array($metadata) && !empty($metadata)) ? $metadata[0] : '',
+                    'height'   => (is_array($metadata) && !empty($metadata)) ? $metadata[1] : '',
+                ], $query);
+            }
+        } else {
+            $result = $reportImages->generateReportFromUrl([
+                'lang'     => $language,
+                'src'      => $storage->get_image_url($attachmentId),
+                'width'    => (is_array($metadata) && !empty($metadata)) ? $metadata[0] : '',
+                'height'   => (is_array($metadata) && !empty($metadata)) ? $metadata[1] : '',
+            ], $query);
+        }
+
+        if ($result && !$result['success']) {
+            return $result;
+        }
+
+        $report = $result['result'];
+
+        $postId = imageseo_get_service('QueryNextGen')->getPostIdByNextGenId($attachmentId);
+
+        update_post_meta($postId, AttachmentMeta::REPORT, $report);
+        update_post_meta($postId, AttachmentMeta::LANGUAGE, $language);
+
+        return $result;
+    }
+
+    /**
+     * @param int   $attachmentId
+     * @param array $query
+     *
+     * @return array
+     */
     public function generateReportByAttachmentId($attachmentId, $query = [], $language = null)
     {
         if (!apply_filters('imageseo_authorize_generate_report_attachment_id', true, $attachmentId)) {
@@ -55,20 +114,21 @@ class ReportImage
 
         $filePath = get_attached_file($attachmentId);
         $metadata = wp_get_attachment_metadata($attachmentId);
+        $language = null === $language ? $this->optionService->getOption('default_language_ia') : $language;
 
         $reportImages = $this->clientService->getClient()->getResource('ImageReports', $query);
 
         if (file_exists($filePath)) {
             try {
                 $result = $reportImages->generateReportFromFile([
-                    'lang'     => null === $language ? $this->optionService->getOption('default_language_ia') : $language,
+                    'lang'     => $language,
                     'filePath' => $filePath,
                     'width'    => (is_array($metadata) && !empty($metadata)) ? $metadata['width'] : '',
                     'height'   => (is_array($metadata) && !empty($metadata)) ? $metadata['height'] : '',
-				], $query);
+                ], $query);
             } catch (\Exception $e) {
                 $result = $reportImages->generateReportFromUrl([
-                    'lang'     => null === $language ? $this->optionService->getOption('default_language_ia') : $language,
+                    'lang'     => $language,
                     'src'      => $filePath,
                     'width'    => (is_array($metadata) && !empty($metadata)) ? $metadata['width'] : '',
                     'height'   => (is_array($metadata) && !empty($metadata)) ? $metadata['height'] : '',
@@ -76,7 +136,7 @@ class ReportImage
             }
         } else {
             $result = $reportImages->generateReportFromUrl([
-                'lang'     => null === $language ? $this->optionService->getOption('default_language_ia') : $language,
+                'lang'     => $language,
                 'src'      => $filePath,
                 'width'    => (is_array($metadata) && !empty($metadata)) ? $metadata['width'] : '',
                 'height'   => (is_array($metadata) && !empty($metadata)) ? $metadata['height'] : '',
@@ -122,6 +182,7 @@ class ReportImage
     public function getAltsFromReport($report)
     {
         $alts = [];
+
         foreach ($report['alts'] as $alt) {
             if (empty($alt['name'])) {
                 continue;

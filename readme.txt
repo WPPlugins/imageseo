@@ -4,7 +4,7 @@ Tags: image seo, alt, alt text, open graph, image optimizer
 Requires at least: 5.0+
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: v2.0.3
+Stable tag: v2.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,14 @@ Image SEO currently supports English and French.
 To help us translate Image SEO in your language, contact us
 
 == Changelog ==
+
+= 2.0.4 (06-16-2021) =
+- Bugfix: Timeout on register
+- Bugfix: social media meta
+- New: Integration with NextGEN Gallery
+- Next: Bulk gallery NextGEN
+- Bugfix: Check new filename
+- Bugfix: Prevent bulk page if limit excedeed
 
 = 2.0.3 (05-06-2021) =
 - Bugfix: Save options for social network images

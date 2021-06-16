@@ -7,8 +7,8 @@ Use a better box model (opinionated).
 */
 
 #wrap-imageseo *,
-#wrap-imageseo *::before,
-#wrap-imageseo *::after {
+#wrap-imageseo ::before,
+#wrap-imageseo ::after {
     box-sizing: border-box;
   }
 
@@ -16,7 +16,7 @@ Use a better box model (opinionated).
 Use a more readable tab size (opinionated).
 */
 
-#wrap-imageseo :root {
+#wrap-imageseo html {
     -moz-tab-size: 4;
     -o-tab-size: 4;
        tab-size: 4;
@@ -499,7 +499,7 @@ Forms
 
 /**
  * Constrain images and videos to the parent width and preserve
- * their instrinsic aspect ratio.
+ * their intrinsic aspect ratio.
  *
  * https://github.com/mozdevs/cssremedy/issues/14
  */
@@ -559,14 +559,14 @@ Document
     opacity: 1;
   }
 
-/*! modern-normalize v1.0.0 | MIT License | https://github.com/sindresorhus/modern-normalize */
+/*! modern-normalize v1.1.0 | MIT License | https://github.com/sindresorhus/modern-normalize */
 
 #wrap-imageseo input::-moz-placeholder,#wrap-imageseo textarea::-moz-placeholder {
     color: #6b7280;
     opacity: 1;
   }
 
-/*! tailwindcss v2.0.4 | MIT License | https://tailwindcss.com */
+/*! tailwindcss v2.1.2 | MIT License | https://tailwindcss.com */
 
 #wrap-imageseo input::-ms-input-placeholder,#wrap-imageseo textarea::-ms-input-placeholder {
     color: #6b7280;
@@ -1319,7 +1319,6 @@ Document
   }
 
 #wrap-imageseo .sticky {
-    position: -webkit-sticky;
     position: sticky;
   }
 
@@ -1632,9 +1631,9 @@ Document
   }
 
 #wrap-imageseo .transition {
-    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, -webkit-transform;
-    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
-    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, -webkit-transform;
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, -webkit-transform, -webkit-filter, -webkit-backdrop-filter;
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-transform, -webkit-filter, -webkit-backdrop-filter;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 150ms;
   }
@@ -1743,6 +1742,20 @@ Document
       -webkit-animation-timing-function: cubic-bezier(0,0,0.2,1);
               animation-timing-function: cubic-bezier(0,0,0.2,1);
     }
+  }
+
+#wrap-imageseo .filter {
+    --tw-blur: var(--tw-empty,/*!*/ /*!*/);
+    --tw-brightness: var(--tw-empty,/*!*/ /*!*/);
+    --tw-contrast: var(--tw-empty,/*!*/ /*!*/);
+    --tw-grayscale: var(--tw-empty,/*!*/ /*!*/);
+    --tw-hue-rotate: var(--tw-empty,/*!*/ /*!*/);
+    --tw-invert: var(--tw-empty,/*!*/ /*!*/);
+    --tw-saturate: var(--tw-empty,/*!*/ /*!*/);
+    --tw-sepia: var(--tw-empty,/*!*/ /*!*/);
+    --tw-drop-shadow: var(--tw-empty,/*!*/ /*!*/);
+    -webkit-filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
   }
 
 @keyframes imageseo-rotation {
