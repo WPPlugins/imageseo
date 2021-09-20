@@ -33,11 +33,16 @@ class ComposerStaticInit24181526cf272d94f093914726c75fa8
         ),
     );
 
+    public static $classMap = array (
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+    );
+
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit24181526cf272d94f093914726c75fa8::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit24181526cf272d94f093914726c75fa8::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit24181526cf272d94f093914726c75fa8::$classMap;
 
         }, null, ClassLoader::class);
     }

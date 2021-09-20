@@ -1298,8 +1298,8 @@ Document
     padding-bottom: 1rem;
   }
 
-#wrap-imageseo .pr-16 {
-    padding-right: 4rem;
+#wrap-imageseo .pr-8 {
+    padding-right: 2rem;
   }
 
 #wrap-imageseo .pointer-events-none {
@@ -1582,8 +1582,8 @@ Document
     gap: 1.5rem;
   }
 
-#wrap-imageseo .gap-16 {
-    gap: 4rem;
+#wrap-imageseo .gap-8 {
+    gap: 2rem;
   }
 
 #wrap-imageseo .grid-cols-4 {
