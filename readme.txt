@@ -1,90 +1,94 @@
-=== Image SEO Optimizer - Bulk Auto Images Alt Text (Alt tag) & name ===
+=== Optimize images ALT Text (alt tag) & names for SEO using AI ===
 Contributors: gmulti
-Tags: image seo, alt, alt text, optimize images, alt tag
+Tags: seo, alt, alt text, optimize images, alt tag
 Requires at least: 5.0+
 Tested up to: 5.8
 Requires PHP: 7.0
-Stable tag: v2.0.6
+Stable tag: v2.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Image SEO optimize images alternative texts (alt text or alt tag) and names for SEO.
+Bulk optimize images alt text (alt tag) & names for SEO using AI.
 
 == Description ==
 
-Image SEO optimizer bulk optimize images alternative texts (alt text or alt tag) and names with SEO friendly content. Optimize images html attributes on upload or bulk your media library. Savetime with your image gallery optimization, improve accessibility and grow organic traffic!
+Optimize images alternative texts (alt text or alt tag) and names with SEO friendly content. Optimize image html attributes on upload or bulk your library. Save time and improve your accessibility and SEO.
 
-Image SEO Optimizer also auto generates amazing social media images for your articles using The Open Graph protocol (og tag).
+Beside alt tags, image SEO optimizer also generates Social Media preview cards for your posts using the Open Graph protocol (og tag).
 
-Don’t feel guilty: nobody enjoys writing images alt text, leave it to our auto alt tags generator.
+Nobody enjoys writing images alt text, Leave it to our auto alt tag generator.
 
-The plugin also allows to edit images names.
+The plugin also allows to manually edit image names and alt.
 
-This image optimization plugin is compatible with WooCommerce, NextGen Gallery, Yoast, SEOPress, All in one SEO.
-
-Image SEO works in all languages and is compatible with all image formats (JPEG, PNG, WebP, GIF.
+Image SEO Optimizer integrates with NextGen Gallery, Yoast, SEOPress, All in one SEO, and all the major plugin.
 
 [Get your API Key and try with your own images!](https://app.imageseo.io/register-wordpress)
 
-= What Image SEO Optimizer does ? =
+= Optimize images alt text =
 
-Image SEO helps to grow your organic and social traffic. We bulk optimize your media library and your image gallery for Search Engines and Social Media using Artificial Intelligence.
+Image SEO grow organic and social traffic. Auto optimize your images alt for SEO using Artificial Intelligence.
 
-* Automatically fills out images alternative texts (ALT tag or ALT text) on upload;
-* Automatically rewrites image names when on upload;
-* Generate amazing social cards for Twitter, Facebook, LinkedIn and Pinterest;
-* Bulk optimize with SEO friendly content all the alt text and names of the images available in your library;
-* Checks missing alt;
+- Auto write images alternative texts (alt tag or alt text) and names when you upload images in the Library.
+- Generate social cards for Twitter, Facebook, LinkedIn and Pinterest.
+- Image bulk optimization: automatically rewrites with SEO friendly content your missing alt and image names.
+- Alt tag checker
+- Pinterest (description, URL, ID, Media), Twitter (Twitter cards), Facebook and LinkedIn image optimization.
 
-Image SEO saves time, improves your ranking on image keywords and allows you to attract new visitors on your blog, gallery or website. The plugin is ideal to optimize WooCommerce product sheets.
-
-Example of what our image SEO plugin does :
+Example of what our image optimization plugin does.
 
 <strong>From</strong> : `<img src="1235HDFRE.JPG ">`
 <strong>To</strong> : `<img src="Landscape.JPG" alt="Landscape of a beach in California">`
 
-We rename your medias for a better SEO. We help you to get rid of your bad image names that Search Engines (Google, Bing, Qwant) dislike. We also improve your website accessibility : image alternatives texts are optimized with relevant keywords to help users with screen readers.
+Automatically write your image alt and image name for SEO.
+Optimize your accessibility: image alternative texts (alt) are optimized with relevant keywords to help users with screen readers.
 
-= WHY MUSE IMAGE SEO WORDPRESS PLUGIN ? =
+The plugin is ideal for  photographers, journalist, newspaper, agency, blogger.
 
-To grow your organic traffic : more than 20% of Google searches are coming from Google Images.
-To increase your position in the SERP you need to optimize your ALTs texts and rename your files and medias in a good way: Image SEO does it !
+= WHY USE IMAGE SEO WORDPRESS PLUGIN ? =
 
+To grow your organic traffic : more than 20% of Google searches comes from Google Images.
+To increase your position in the SERP you need to optimize your ALT texts and rename your files.
 
-= HOW TO GET YOUR API KEY SET UP IMAGE SEO WORDPRESS PLUGIN ? =
+= GETTING STARTED WITH IMAGE SEO ? =
 
-Step 1 : you have to download and activate Image SEO Plugin.
-Step 2 : you need to [create an account on Image SEO](https://app.imageseo.io/register-wordpress) to get an API Key (it's free).
-Step 3 : Enter and save your API Key in the plugin.
-Step 4 : Bulk your library / image gallery and improve your images for SEO !
+Step 1 : download and activate Image SEO.
+Step 2 : [create an account on Image SEO](https://app.imageseo.io/register-wordpress) to get an API Key (it's free).
+Step 3 : Enter and save your API Key.
+Step 4 : Bulk your images alt and improve your images SEO.
 
-If you need more information about the importance of Images SEO, check that page : [https://imageseo.io/images-alt-and-filenames-for-seo/](https://imageseo.io/images-alt-and-filenames-for-seo/)
+Images SEO learning centre: [https://imageseo.io/images-alt-and-filenames-for-seo/](https://imageseo.io/images-alt-and-filenames-for-seo/)
+Image SEO best practices : [https://imageseo.io/blog](https://imageseo.io/blog)
 
-You can also read our blog if want to know more and be up to date about image SEO best practices : [https://imageseo.io/blog](https://imageseo.io/blog)
+= How does Image SEO for ALT work ? =
 
-= How does Image SEO work ? =
+We use Artificial Intelligences (AI) to analyze your images and fill out your alt tags with the best results.
 
-We use Artificial Intelligences (AI) and Machine Learning (ML) to analyze your images. Our algorithms rename your medias and fill out your ALT tags with the most relevant results. 
+= Features =
 
+* Automatically write images alternative texts (ALT Attribute for IMG) on upload.
+* Bulk alt text optimization *
+* Optimize your images data attributes for Pinterest, Facebook and Twitter (hashtag, description, URL, ID, Media, data-pin description, data-pin-media, data-pin-id);
+* See how many alternative texts (alt) are missing
+* Compatibility and support for WooCommerce, Featured images and WordPress Gallery Plugins (NextGEN, Photo Gallery, Responsive Photo Gallery, FooGallery.
+* Optimize images alt and name for SEO
 
 = What about the Premium? =
 
-Image SEO is free for small websites (10 images optimization every month).We have monthly and one-shot premium plans starting from 4,99€ for for E-Commerce, Photographers, Marketplace, and SEO Specialists. We offer professional support to premium users and payment are secured by Stripe. Discover our pricing here : [https://imageseo.io/pricing/](https://imageseo.io/pricing/)
+Image SEO is free for small websites (10 images/month). Premium plans start at 4,99€ for WooCommerce, Photographer and SEO Agency. We offer professional support to premium users and payment are secured by Stripe. More info here : [https://imageseo.io/pricing/](https://imageseo.io/pricing/)
 
-= Image SEO Ressources =
+= Auto Alt text / Alt tag =
 
-If you want to learn about everything about Image SEO have a look at our site. We have [ultimate guides about image SEO optimization](https://imageseo.io/images-seo-optimization/), Alternative texts, EXIF Data, Figure and Figcaption, image compression and loading-time, Title text and Title tag, Legend, srcset attribute, responsive images, Lazy load, image sitemaps, etc, etc.
+Automatically generating alt text or alt tag is the best way to optimize your image for SEO.
 
-= BE CAREFUL: PREPARE A BACKUP =
-You should always prepare a backup in WordPress before a bulk optimization.
+= Optimize Image for SEO Ressources =
 
-* Support and Updates
+Look this [ultimate guides about image SEO optimization](https://imageseo.io/images-seo-optimization/) to learn everything about alternative texts (alt, alt tag or alt text), EXIF Data, Figure and Figcaption, Title text and Title tag, Legend, srcset attribute, responsive images, Lazy load, image sitemaps, etc.
 
 Bilder optimieren ; Suchmaschinenoptimierung ; Posicionamiento en buscadores;  optimización en motores de búsqueda ; Optimizar imágenes para los motores de búsqueda
 
 == Installation ==
 
-= Minimum Requirements for Image SEO =
+= Minimum Requirements for Image Seo =
 * WordPress 4.5 or greater
 * PHP version 5.6 or greater
 
@@ -93,28 +97,37 @@ Bilder optimieren ; Suchmaschinenoptimierung ; Posicionamiento en buscadores;  o
 
 == Frequently Asked Questions ==
 
-= What is an alternative text? =
+= What is an alternative text (alt) ? =
+An alt tag, also known as "alt attribute" and "alt description," is an HTML attribute applied to image tags to provide a text alternative for search engines. Images with alt texts positively impact SEO. (ie : <img alt="This is the logo of ImageSEO, the best images SEO plugin for WordPress">).
 
-Alt text (alternative text), also known as "alt attributes," “alt descriptions," or technically incorrectly as "alt tags,” are used within an HTML code to describe the appearance and function of an image on a page.
+= Do I lose my alt if I downgrade my plan ? =
 
-= Why are alt text important? = 
+Of course not !
 
-Adding alt to image is the first principle of web accessibility. Alt text will be displayed in place of an image if an image file cannot be loaded. Alt text also provides better image descriptions to search engine crawlers, helping them to index an image properly.
+= What is the difference between alt text and alt tag ? =
 
-= Do I lose my alts if I downgrade my plan ? =
+Alt text (alternative text), also known as "alt attributes," “alt descriptions," or technically incorrectly as "alt tags,” are used within an HTML code to describe the appearance and function of an image on a page. There is no difference between alt text and alt tag.
 
-Of course not ! You will keep the alt texts.
+= How to write all text ? =
+
+Alt text should be short but descriptive. You need to describe your image in 2-3 words.
+
+= Do you optimize image title ? =
+
+Image title is not relevant for SEO. We don't optimize image title attributes.
 
 = Does Image SEO integrates with other plugins? =
 
-We are compatible with almost every plugin including : Featured Images, WooCommerce, NextGen Photo Gallery, Responsive Photo Gallery, FooGallery, Custom Post Type Images. ImageSEO also works with every image version : – full-sized optimized image, – full-sized WebP image, – optimized thumbnails, – WebP thumbnails.
+We are compatible with including Featured Images, WooCommerce, NextGen Photo Gallery, Responsive Photo Gallery, FooGallery, Custom Post Type Images. ImageSEO also works with every image version : – full-sized optimized image, – full-sized WebP image, – optimized thumbnails, – WebP thumbnails, and many others.
 
 = Is Image SEO available in my language? =
 
-Image SEO currently supports English and French.
-To help us translate Image SEO in your language, contact us
+Image SEO works in every language.
 
 == Changelog ==
+
+= 2.0.7 (03-31-2022) =
+- Improved: updated action scheduler to reduce conflicts with WP Rocket
 
 = 2.0.6 (06-26-2021) =
 Bugfix: Undefined variable
