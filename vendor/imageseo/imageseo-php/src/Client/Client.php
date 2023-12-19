@@ -59,7 +59,7 @@ class Client
     public function defaultOptions()
     {
         return [
-            'host'  => 'https://api.imageseo.io'
+            'host'  => 'https://api.imageseo.com/'
         ];
     }
 

@@ -22,6 +22,8 @@ class Register
             exit;
         }
 
+	    check_ajax_referer( IMAGESEO_OPTION_GROUP . '-options', '_wpnonce' );
+
         if (!isset($_POST['email'], $_POST['password'], $_POST['lastname'], $_POST['firstname'])) {
             wp_send_json_error([
                 'code' => 'missing_parameters',
@@ -44,6 +46,12 @@ class Register
             ]);
             exit;
         }
+
+	    if ( isset( $newUser['success'] ) && ! $newUser['success'] && isset( $newUser['data']['message'] ) ) {
+		    wp_send_json_error(
+			    $newUser['data']
+		    );
+	    }
 
         if (null === $newUser) {
             wp_send_json_error([

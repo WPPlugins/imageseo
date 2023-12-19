@@ -1,42 +1,42 @@
 <?php
 /**
-* Plugin Name:              Image SEO
-* Plugin URI:               https://imageseo.io
-* Description:              Optimize your images for search engines. Search engine optimization and web marketing strategy often neglect their images. 
-* Author:                   WPChill
-* Version:                  2.0.9
-* Author URI:               https://www.wpchill.com/
-* License:                  GPLv3 or later
-* License URI:              http://www.gnu.org/licenses/gpl-3.0.html
-* Requires PHP:             7.0
-* Text Domain:              imageseo
-* Domain Path:              /languages/
-*
-* Copyright 2019-2023        WPUmbrella      aurelio@wp-umbrella.com
-* Copyright 24.10.2023       WPChill         heyyy@wpchill.com
-*
-*
-* Original Plugin URI:      https://imageseo.io
-* Original Author URI:      https://imageseo.io
-* Original Author:          https://profiles.wordpress.org/gmulti/
-*
-* NOTE:
-*
-* WP Umbrella has transferred ownership to WPChill on: 24th of October, 2023.
-*
-* This program is free software; you can redistribute it and/or modify
-* it under the terms of the GNU General Public License, version 3, as
-* published by the Free Software Foundation.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-*
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free software
-* Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-*/
+ * Plugin Name:              Image SEO
+ * Plugin URI:               https://imageseo.io
+ * Description:              Optimize your images for search engines. Search engine optimization and web marketing strategy often neglect their images.
+ * Author:                   WPChill
+ * Version:                  3.0.0
+ * Author URI:               https://www.wpchill.com/
+ * License:                  GPLv3 or later
+ * License URI:              http://www.gnu.org/licenses/gpl-3.0.html
+ * Requires PHP:             7.0
+ * Text Domain:              imageseo
+ * Domain Path:              /languages/
+ *
+ * Copyright 2019-2023        WPUmbrella      aurelio@wp-umbrella.com
+ * Copyright 24.10.2023       WPChill         heyyy@wpchill.com
+ *
+ *
+ * Original Plugin URI:      https://imageseo.io
+ * Original Author URI:      https://imageseo.io
+ * Original Author:          https://profiles.wordpress.org/gmulti/
+ *
+ * NOTE:
+ *
+ * WP Umbrella has transferred ownership to WPChill on: 24th of October, 2023.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License, version 3, as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free software
+ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ */
 
 if (!defined('ABSPATH')) {
     exit;
@@ -49,7 +49,7 @@ use ImageSeoWP\Context;
 define('IMAGESEO_NAME', 'ImageSEO');
 define('IMAGESEO_SLUG', 'imageseo');
 define('IMAGESEO_OPTION_GROUP', 'group-imageseo');
-define('IMAGESEO_VERSION', '2.0.9');
+define('IMAGESEO_VERSION', '3.0.0');
 define('IMAGESEO_PHP_MIN', '7.0');
 define('IMAGESEO_DEBUG', false);
 define('IMAGESEO_DEBUG_ALT', false);
@@ -57,7 +57,7 @@ define('IMAGESEO_BNAME', plugin_basename(__FILE__));
 define('IMAGESEO_DIR', __DIR__);
 define('IMAGESEO_DIR_LANGUAGES', IMAGESEO_DIR . '/languages');
 define('IMAGESEO_DIR_DIST', IMAGESEO_DIR . '/dist');
-define('IMAGESEO_API_URL', 'https://imageseo-api-external.herokuapp.com');
+define('IMAGESEO_API_URL', 'https://api.imageseo.com');
 
 define('IMAGESEO_APP_URL', 'https://app.imageseo.io');
 define('IMAGESEO_SITE_URL', 'https://imageseo.io');
@@ -71,7 +71,7 @@ define('IMAGESEO_TEMPLATES_ADMIN', IMAGESEO_TEMPLATES . '/admin');
 define('IMAGESEO_TEMPLATES_ADMIN_NOTICES', IMAGESEO_TEMPLATES_ADMIN . '/notices');
 define('IMAGESEO_TEMPLATES_ADMIN_PAGES', IMAGESEO_TEMPLATES_ADMIN . '/pages');
 define('IMAGESEO_TEMPLATES_ADMIN_METABOXES', IMAGESEO_TEMPLATES_ADMIN . '/metaboxes');
-
+define( 'IMAGESEO_LOCALE', get_locale() );
 /**
  * Check compatibility this ImageSeo with WordPress config.
  */
@@ -134,7 +134,6 @@ if (!class_exists('ActionScheduler')) {
 function imageseo_plugin_loaded()
 {
 
-
     require_once IMAGESEO_DIR . '/src/Async/BulkImageActionScheduler.php';
     require_once IMAGESEO_DIR . '/src/Async/WorkerOnUploadActionScheduler.php';
 
@@ -143,8 +142,8 @@ function imageseo_plugin_loaded()
 
         load_plugin_textdomain('imageseo', false, IMAGESEO_DIR_LANGUAGES);
 
-
         Context::getContext()->initPlugin();
+		\ImageSeoWP\Admin\SettingsPage::get_instance();
     }
 }
 

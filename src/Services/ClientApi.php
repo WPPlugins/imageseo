@@ -11,7 +11,7 @@ use ImageSeo\Client\Client;
 class ClientApi
 {
     protected $client = null;
-
+	public $optionService;
     public function __construct()
     {
         $this->optionService = imageseo_get_service('Option');
@@ -51,7 +51,6 @@ class ClientApi
         }
 
         $this->client = new Client($apiKey, $options);
-
         return $this->client;
     }
 
@@ -67,7 +66,7 @@ class ClientApi
         }
 
         try {
-            $response = wp_remote_get(IMAGESEO_API_URL . '/v1/external/projects/owner', [
+            $response = wp_remote_get(IMAGESEO_API_URL . '/projects/owner', [
                 'headers' => $this->getHeaders(),
                 'timeout' => 50,
             ]);
@@ -75,11 +74,12 @@ class ClientApi
         } catch (\Exception $e) {
             return null;
         }
-        if (!$body['success']) {
-            return null;
-        }
 
-        return $body['result'];
+		if(!isset($body['user']) || !isset($body['project'])){
+			return null;
+		}
+
+        return $body;
     }
 
     /**
@@ -93,7 +93,7 @@ class ClientApi
             $headers = $this->getHeaders();
             $headers['Authorization'] = $apiKey;
 
-            $response = wp_remote_get(IMAGESEO_API_URL . '/v1/external/projects/owner', [
+            $response = wp_remote_get(IMAGESEO_API_URL . '/projects/owner', [
                 'headers' => $headers,
                 'timeout' => 50,
             ]);
@@ -101,11 +101,12 @@ class ClientApi
         } catch (\Exception $e) {
             return null;
         }
-        if (!$body['success']) {
-            return null;
-        }
 
-        return $body['result'];
+		if(!isset($body['user']) || !isset($body['project'])){
+			return null;
+		}
+
+        return $body;
     }
 
     /**
@@ -115,13 +116,7 @@ class ClientApi
     {
         $apiKey = $this->optionService->getOption('api_key');
 
-        $response = $this->getClient($apiKey)->getResource('Languages')->getLanguages();
-
-        if (!$response['success']) {
-            return null;
-        }
-
-        return $response['result'];
+        return $this->getClient($apiKey)->getResource('Languages')->getLanguages();
     }
 
     /**

@@ -18,7 +18,7 @@ class ImageReports extends AbstractEndpoint
     {
         $options = $this->getOptions();
 
-        return sprintf('/v1/external/projects/images');
+        return sprintf('/projects/images');
     }
 
     /**
@@ -56,7 +56,7 @@ class ImageReports extends AbstractEndpoint
         $cFile = curl_file_create($filePath);
         $cFile->setMimeType($mimeType);
 
-        $data['imageFile'] = $cFile;
+        $data['file'] = $cFile;
 
         return $this->makeRequest('FILE', $this->getPostRoute(), $data, $query);
     }

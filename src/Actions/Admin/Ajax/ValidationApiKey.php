@@ -8,6 +8,9 @@ if (!defined('ABSPATH')) {
 
 class ValidationApiKey
 {
+	public $optionServices;
+	public $clientServices;
+	
     public function __construct()
     {
         $this->optionServices = imageseo_get_service('Option');
@@ -27,6 +30,7 @@ class ValidationApiKey
             ]);
             exit;
         }
+	    check_ajax_referer( IMAGESEO_OPTION_GROUP . '-options', '_wpnonce' );
 
         if (!isset($_POST['api_key'])) {
             wp_send_json_error([

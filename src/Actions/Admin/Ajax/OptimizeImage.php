@@ -10,6 +10,10 @@ use ImageSeoWP\Exception\NoRenameFile;
 
 class OptimizeImage
 {
+	public $tagsToStringService;
+	public $generateFilename;
+	public $altService;
+	
     public function __construct()
     {
         $this->tagsToStringService = imageseo_get_service('TagsToString');
@@ -19,7 +23,6 @@ class OptimizeImage
 
     public function hooks()
     {
-        add_action('wp_ajax_imageseo_preview_data_report', [$this, 'getPreviewDataReport']);
         add_action('wp_ajax_imageseo_optimize_alt', [$this, 'optimizeAlt']);
         add_action('wp_ajax_imageseo_optimize_filename', [$this, 'optimizeFilename']);
 
