@@ -37,6 +37,13 @@ class SocialMediaColumn
     public function addMetaBoxPreviewSocialImage()
     {
         $postTypes = $this->optionService->getOption('social_media_post_types');
+        // Unset on any install that never configured social media post types,
+        // which made every post-edit screen emit a foreach() warning. hooks()
+        // above already guards the same option this way.
+        if (!is_array($postTypes)) {
+            return;
+        }
+
         foreach ($postTypes as $postType) {
             add_meta_box(
                 'imageseo_preview_social_image',

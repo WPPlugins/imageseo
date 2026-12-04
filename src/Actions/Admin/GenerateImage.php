@@ -58,7 +58,10 @@ class GenerateImage
 
         $post = get_post((int) $_GET['post_id']);
         $postTypesAuthorized = $this->optionServices->getOption('social_media_post_types');
-        if (!in_array($post->post_type, $postTypesAuthorized, true)) {
+        // The snake_case key is missing until the settings screen saves once
+        // (e.g. right after an account is created from the plugin), and
+        // in_array() on null is a fatal TypeError on PHP 8.
+        if (!is_array($postTypesAuthorized) || !in_array($post->post_type, $postTypesAuthorized, true)) {
             return;
         }
 
@@ -82,7 +85,9 @@ class GenerateImage
         }
 
         $postTypesAuthorized = $this->optionServices->getOption('social_media_post_types');
-        if (!in_array($post->post_type, $postTypesAuthorized, true)) {
+        // Same guard as above: this runs on every publish (classic editor,
+        // Quick Edit, scheduled posts, XML-RPC, WP-CLI, block-theme fallbacks).
+        if (!is_array($postTypesAuthorized) || !in_array($post->post_type, $postTypesAuthorized, true)) {
             return;
 		}
 

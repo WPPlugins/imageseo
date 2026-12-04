@@ -64,6 +64,19 @@ class GenerateFilename
 
         $srcFile = $file[0];
 
+        // Cache-busting filters (a CDN or performance plugin hooking the
+        // attachment-URL functions) can append a query string, e.g.
+        // "photo.webp?ver=1787662837". basename() keeps that suffix, the
+        // derived "extension" becomes "webp?ver=1787662837", and every
+        // generation path that whitelists png/jpg/jpeg/webp silently drops
+        // the image (real case: a paying customer lost ALL auto alt text for
+        // three months after their host added such a filter). Take the URL
+        // path only before deriving the filename.
+        $path = wp_parse_url($srcFile, PHP_URL_PATH);
+        if (is_string($path) && '' !== $path) {
+            $srcFile = $path;
+        }
+
         return basename($srcFile);
     }
 

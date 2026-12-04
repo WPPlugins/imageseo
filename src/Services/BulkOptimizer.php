@@ -88,6 +88,24 @@ class BulkOptimizer {
 	public function start(): array {
 		$this->resetDebug();
 
+		// Guard against restarting a run that is already in progress. Without this,
+		// a double-click on "Optimize" (or "Try again") unschedules everything and
+		// restarts from batch 0, re-sending — and re-charging — images that were
+		// already optimized in the active run. A run only counts as genuinely
+		// active when the status is 'running' AND a batch action is still
+		// scheduled; a 'running' status with no scheduled actions is stale (e.g.
+		// a previous crash) and is allowed to restart.
+		if ( 'running' === get_option( 'imageseo_bulk_optimizer_status' )
+			&& ! $this->isRunStale()
+			&& ( false !== as_next_scheduled_action( 'process_image_batch' )
+				|| false !== as_next_scheduled_action( 'check_image_batch' ) ) ) {
+			$this->writeDebug( __( 'Bulk optimizer already running; ignoring duplicate start.', 'imageseo' ) );
+			return array(
+				'status' => 'running',
+				'report' => get_option( 'imageseo_bulk_optimizer_last_report', $this->defaultLastReport ),
+			);
+		}
+
 		as_unschedule_all_actions( 'process_image_batch' );
 		as_unschedule_all_actions( 'check_image_batch' );
 		as_unschedule_all_actions( 'check_optimizer_finished' );
@@ -138,6 +156,10 @@ class BulkOptimizer {
 		update_option( 'imageseo_bulk_image_data', $imageData );
 		update_option( 'imageseo_bulk_optimizer_status', 'running' );
 		update_option( 'imageseo_bulk_optimizer_last_report', $report );
+		$this->markProgress();
+		// Reset the stall-beacon throttle so a fresh run that wedges beacons
+		// promptly rather than being suppressed by a previous run's throttle.
+		delete_transient( 'imageseo_stall_beacon_sent' );
 
 		$this->writeDebug( __( 'Schedule first batch with index 0', 'imageseo' ) );
 
@@ -207,7 +229,23 @@ class BulkOptimizer {
 		// Check if the batch can be processed
 		$batchData = $this->prepareBatchData( $batchNumber );
 		if ( empty( $batchData ) ) {
-			$this->writeDebug( __( 'No images to optimize', 'imageseo' ) );
+			// Every image in this batch was filtered out (unsupported format, or
+			// deleted between query and processing). Advance instead of leaving
+			// the run dead-ended at 'running' with nothing scheduled.
+			$this->writeDebug( __( 'Empty batch after filtering; advancing.', 'imageseo' ) );
+			$imageData = get_option( 'imageseo_bulk_image_data' );
+			if ( ! in_array( $batchNumber, $imageData['batchProcessedAndReceived'], true ) ) {
+				$imageData['batchProcessedAndReceived'][] = $batchNumber;
+				update_option( 'imageseo_bulk_image_data', $imageData );
+			}
+			$this->markProgress();
+			$totalImages = count( $imageData['ids'] );
+			$endIndex    = min( ( $batchNumber + 1 ) * $this->batchSize, $totalImages ) - 1;
+			if ( $endIndex < $totalImages - 1 ) {
+				as_schedule_single_action( time() + 5, 'process_image_batch', array( 'batchNumber' => $batchNumber + 1, 'timestamp' => $timestamp ) );
+			} else {
+				as_schedule_single_action( time() + 5, 'check_optimizer_finished', array() );
+			}
 			$this->releaseLock( $this->lockName );
 			return;
 		}
@@ -220,8 +258,13 @@ class BulkOptimizer {
 			return;
 		}
 
-		// Update the batch status and schedule the next batch
-		$this->updateBatchStatus( $result, $batchNumber );
+		// Update the batch status and schedule the next batch. If the response
+		// had no usable batchId, updateBatchStatus has already stopped the run
+		// cleanly (status idle) — do NOT schedule the next batch on top of that.
+		if ( ! $this->updateBatchStatus( $result, $batchNumber ) ) {
+			$this->releaseLock( $this->lockName );
+			return;
+		}
 		$this->scheduleNextBatch( $batchNumber, $timestamp );
 		// Release the lock
 		$this->releaseLock( $this->lockName );
@@ -332,10 +375,17 @@ class BulkOptimizer {
 		$optimized        = array();
 		$failed           = array();
 
+		$actions = array(
+			'alt'      => $this->optionService->getOption( 'altFill' ),
+			'filename' => $this->optionService->getOption( 'optimizeFile' ),
+			'title'    => $this->optionService->getOption( 'optimizeTitle' ),
+			'caption'  => $this->optionService->getOption( 'optimizeCaption' ),
+		);
+
 		$report = get_option( 'imageseo_bulk_optimizer_last_report' );
 		foreach ( $batchData as $image ) {
 			if ( $image['resolved'] ) {
-				$this->handleResolvedImage( $image, $isNextGen, $optimizeFilename, $optimized );
+				$this->handleResolvedImage( $image, $isNextGen, $actions, $optimized );
 				continue;
 			}
 
@@ -365,7 +415,7 @@ class BulkOptimizer {
 		update_option( 'imageseo_bulk_optimizer_last_report', $report );
 	}
 
-	private function handleResolvedImage( $image, $isNextGen, $optimizeFilename, &$optimized ) {
+	private function handleResolvedImage( $image, $isNextGen, $actions, &$optimized ) {
 		$attachmentId = $isNextGen
 			? imageseo_get_service( 'QueryNextGen' )->getPostIdByNextGenId( $image['internalId'] ) : $image['internalId'];
 
@@ -396,7 +446,7 @@ class BulkOptimizer {
 			$this->writeDebug( $image['internalId'] . ': ' . $image['altText'] );
 		}
 
-		if ( $optimizeFilename && ! $skipFilename ) {
+		if ( in_array( 'filename', $actions ) && ! $skipFilename ) {
 			$extension = $this->extractExtension( $image['imageUrl'] );
 
 			$isNextGen
@@ -409,6 +459,29 @@ class BulkOptimizer {
 					sprintf( '%s.%s', $image['filename'], $extension )
 				);
 			$this->writeDebug( $image['internalId'] . ': ' . $image['filename'] . '.' . $extension );
+		}
+
+		if ( in_array( 'title', $actions ) &&
+			isset( $image['title'] ) &&
+			! empty( $image['title'] )
+		) {
+			$post_data = array(
+				'ID'         => $attachmentId,
+				'post_title' => $image['title'],
+			);
+
+			wp_update_post( $post_data );
+		}
+
+		if ( in_array( 'caption', $actions ) &&
+			isset( $image['caption'] ) &&
+			! empty( $image['caption'] ) ) {
+			$post_data = array(
+				'ID'           => $attachmentId,
+				'post_excerpt' => $image['caption'],
+			);
+
+			wp_update_post( $post_data );
 		}
 
 		$optimized[] = $image['internalId'];
@@ -428,6 +501,30 @@ class BulkOptimizer {
 	private function finalizeProcessing() {
 		update_option( 'imageseo_bulk_optimizer_status', 'idle' );
 		$this->writeDebug( __( 'Finalizing entire batch processing.', 'imageseo' ) );
+		$this->maybeArmReviewAsk();
+	}
+
+	/**
+	 * Arms the one-time review invitation (see Actions\Admin\Notices\ReviewAsk)
+	 * only after a demonstrably successful run: >= 25 images optimized with zero
+	 * failures, and only if the ask was never armed or dismissed before. The
+	 * single state option is the only writer/reader pair — it never re-arms.
+	 */
+	private function maybeArmReviewAsk() {
+		if ( '' !== get_option( 'imageseo_review_ask_state', '' ) ) {
+			return;
+		}
+		// Counts come from imageseo_bulk_image_data (like getStatus()), not from
+		// the last_report option whose optimized/failed fields can lag.
+		$imageData = get_option( 'imageseo_bulk_image_data', false );
+		if ( ! is_array( $imageData ) ) {
+			return;
+		}
+		$optimized = count( $imageData['optimizedIds'] ?? array() );
+		$failed    = count( $imageData['failedIds'] ?? array() );
+		if ( $optimized >= 25 && 0 === $failed ) {
+			update_option( 'imageseo_review_ask_state', 'pending', false );
+		}
 	}
 
 	private function checkApiLimits() {
@@ -517,22 +614,110 @@ class BulkOptimizer {
 	}
 
 	private function updateBatchStatus( $result, $batchNumber ) {
+		// Validate the payload contract, not just the HTTP status. A 2xx response
+		// whose body is well-formed but lacks a usable batchId (empty array, {},
+		// an API-level error returned with HTTP 200) would otherwise store a null
+		// batchId and later wedge the run forever at "Batch ID not found". Stop
+		// cleanly with a truthful error and let the user restart instead.
+		$batchId = ( is_array( $result ) && isset( $result[0]['batchId'] ) ) ? $result[0]['batchId'] : null;
+		if ( empty( $batchId ) ) {
+			$report             = get_option( 'imageseo_bulk_optimizer_last_report', $this->defaultLastReport );
+			$report['errors'][] = __( 'Unexpected API response (missing batch ID) for batch ', 'imageseo' ) . $batchNumber;
+			update_option( 'imageseo_bulk_optimizer_last_report', $report );
+			update_option( 'imageseo_bulk_optimizer_status', 'idle' );
+			$this->writeDebug( __( 'Missing batchId in API response for batch ', 'imageseo' ) . $batchNumber );
+			return false;
+		}
+
 		$imageData                            = get_option( 'imageseo_bulk_image_data' );
-		$imageData['batchIds'][]              = $result[0]['batchId'];
+		$imageData['batchIds'][]              = $batchId;
 		$imageData['batchSentToProcessing'][] = $batchNumber;
 
 		update_option( 'imageseo_bulk_image_data', $imageData );
-		$this->writeDebug( __( 'Batch ' . $batchNumber . ' updated with ID ' . $result[0]['batchId'], 'imageseo' ) );
+		$this->markProgress();
+		$this->writeDebug( __( 'Batch ' . $batchNumber . ' updated with ID ' . $batchId, 'imageseo' ) );
+		return true;
 	}
 
 	private function rescheduleBatch( $batchNumber ) {
+		$imageData = get_option( 'imageseo_bulk_image_data' );
+		$attempts  = isset( $imageData['batchAttempts'][ $batchNumber ] ) ? (int) $imageData['batchAttempts'][ $batchNumber ] : 0;
+		$attempts++;
+		$imageData['batchAttempts'][ $batchNumber ] = $attempts;
+		update_option( 'imageseo_bulk_image_data', $imageData );
+
+		// Cap retries (~120 * 5s = 10 min) so a batch that never resolves can't
+		// reschedule itself forever and wedge the run at 'running'.
+		if ( $attempts > 120 ) {
+			$report             = get_option( 'imageseo_bulk_optimizer_last_report', $this->defaultLastReport );
+			$report['errors'][] = __( 'Batch timed out after too many retries: ', 'imageseo' ) . $batchNumber;
+			update_option( 'imageseo_bulk_optimizer_last_report', $report );
+			update_option( 'imageseo_bulk_optimizer_status', 'idle' );
+			$this->writeDebug( __( 'Giving up on batch after retry cap: ', 'imageseo' ) . $batchNumber );
+			return;
+		}
+
 		$this->writeDebug( __( 'Rescheduling batch number:', 'imageseo' ) . ' ' . $batchNumber );
 		as_schedule_single_action( time() + 5, 'check_image_batch', array( 'batchNumber' => $batchNumber ) );
 	}
 
+	/** Timestamp of the last real progress; drives staleness / stall detection. */
+	private function markProgress() {
+		update_option( 'imageseo_bulk_last_progress', time() );
+	}
+
+	/** A 'running' run with no progress for >15 min (dead WP-Cron, wedged batch). */
+	private function isRunStale() {
+		if ( 'running' !== get_option( 'imageseo_bulk_optimizer_status' ) ) {
+			return false;
+		}
+		$last = (int) get_option( 'imageseo_bulk_last_progress', 0 );
+		return ( 0 === $last ) || ( ( time() - $last ) > 900 );
+	}
+
+	/** Called on the plugin admin page load (runs even with dead cron): if the
+	 * run looks stuck, ping the API so support/monitoring can see the stall. */
+	public function maybeBeaconStall() {
+		if ( ! $this->isRunStale() ) {
+			return;
+		}
+
+		// Abandoned, not stalling. start() already treats a 'running' status with
+		// no scheduled batch action as restartable (see its guard), so this flag
+		// is describing a run that cannot resume — the process died, or the run
+		// predates markProgress() and left the status frozen on upgrade. Clear it
+		// rather than beacon about it forever.
+		//
+		// This is not hypothetical: a paying customer sat in exactly this state
+		// for three weeks. His plugin was calling an API host that no longer
+		// resolved, so the run never recorded a single unit of progress, and the
+		// frozen flag then emitted a daily "possible dead WP-Cron" alert about a
+		// run that no longer existed — pointing at his server, when nothing was
+		// wrong with his server.
+		if ( false === as_next_scheduled_action( 'process_image_batch' )
+			&& false === as_next_scheduled_action( 'check_image_batch' )
+			&& false === as_next_scheduled_action( 'check_optimizer_finished' ) ) {
+			update_option( 'imageseo_bulk_optimizer_status', 'idle' );
+			delete_transient( 'imageseo_stall_beacon_sent' );
+			return;
+		}
+
+		// Throttle: at most one beacon per 30 min no matter how many admin pages
+		// load, so a persistently-stuck run doesn't hammer the endpoint now that
+		// this also fires on admin_init (every wp-admin page), not just the
+		// ImageSEO settings screen.
+		if ( get_transient( 'imageseo_stall_beacon_sent' ) ) {
+			return;
+		}
+		set_transient( 'imageseo_stall_beacon_sent', 1, 30 * MINUTE_IN_SECONDS );
+		$last = (int) get_option( 'imageseo_bulk_last_progress', 0 );
+		$mins = $last ? (int) floor( ( time() - $last ) / 60 ) : 0;
+		$this->sendStallBeacon( 'running', $mins, 'no progress; possible dead WP-Cron' );
+	}
+
 	private function isValidImageType( $id ) {
-		$extension = $this->generateFilename->getExtensionFilenameByAttachmentId( $id );
-		if ( ! in_array( $extension, array( 'png', 'jpg', 'jpeg' ) ) ) {
+		$extension = strtolower( $this->generateFilename->getExtensionFilenameByAttachmentId( $id ) );
+		if ( ! in_array( $extension, array( 'png', 'jpg', 'jpeg', 'webp' ), true ) ) {
 			$this->writeDebug( __( 'Unsupported file format:', 'imageseo' ) . ' ' . $extension );
 			return false;
 		}

@@ -10,7 +10,7 @@ trait Resources
      * @var array
      */
     protected $resources = [];
-
+    
     /**
      * @param string $path
      * @return void
@@ -27,7 +27,7 @@ trait Resources
             if (! defined($class . '::RESOURCE_NAME')) {
                 continue;
             }
-
+            
             $key = $class::RESOURCE_NAME;
 
             $this->resources[$key] = $class;

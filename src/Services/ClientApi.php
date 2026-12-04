@@ -17,6 +17,47 @@ class ClientApi
         $this->optionService = imageseo_get_service('Option');
     }
 
+    /**
+     * The API key for dashboard/owner requests. The key was historically
+     * stored under two option names ('api_key' and 'apiKey') read by
+     * different code paths, so a partial write could leave one spelling
+     * missing or stale. Prefer 'api_key', fall back to 'apiKey'.
+     */
+    private function getDashboardApiKey()
+    {
+        $key = $this->optionService->getOption('api_key');
+        if (empty($key)) {
+            $key = $this->optionService->getOption('apiKey');
+        }
+
+        return $key;
+    }
+
+    /** The other spelling's key, if it differs — used for the owner-lookup retry. */
+    private function getAlternateApiKey($usedKey)
+    {
+        $candidates = [
+            $this->optionService->getOption('apiKey'),
+            $this->optionService->getOption('api_key'),
+        ];
+        foreach ($candidates as $candidate) {
+            if (!empty($candidate) && $candidate !== $usedKey) {
+                return $candidate;
+            }
+        }
+
+        return null;
+    }
+
+    /** Persist a proven-working key under BOTH option names (self-heal). */
+    private function healApiKeyOptions($workingKey)
+    {
+        $options = $this->optionService->getOptions();
+        $options['api_key'] = $workingKey;
+        $options['apiKey'] = $workingKey;
+        $this->optionService->setOptions($options);
+    }
+
     public function getHeaders($apiKey = null)
     {
         $headers = [
@@ -26,7 +67,7 @@ class ClientApi
         if ($apiKey) {
             $headers['Authorization'] = $apiKey;
         } else {
-            $headers['Authorization'] = $this->optionService->getOption('api_key');
+            $headers['Authorization'] = $this->getDashboardApiKey();
         }
 
         return $headers;
@@ -38,7 +79,7 @@ class ClientApi
     public function getClient($apiKey = null)
     {
         if (null === $apiKey) {
-            $apiKey = $this->optionService->getOption('api_key');
+            $apiKey = $this->getDashboardApiKey();
         }
 
         $options = [];
@@ -61,13 +102,38 @@ class ClientApi
      */
     public function getOwnerByApiKey()
     {
-        if (!$this->optionService->getOption('api_key')) {
+        $key = $this->getDashboardApiKey();
+        if (!$key) {
             return null;
         }
 
+        $body = $this->fetchOwner($key);
+        if (null !== $body) {
+            return $body;
+        }
+
+        // The stored key for this path may be stale while the other
+        // spelling's key is the valid one — retry with it and persist it
+        // under both names if it works (self-heal for diverged installs).
+        $altKey = $this->getAlternateApiKey($key);
+        if ($altKey) {
+            $body = $this->fetchOwner($altKey);
+            if (null !== $body) {
+                $this->healApiKeyOptions($altKey);
+
+                return $body;
+            }
+        }
+
+        return null;
+    }
+
+    /** One owner lookup; null unless the response contains user+project. */
+    private function fetchOwner($apiKey)
+    {
         try {
             $response = wp_remote_get(IMAGESEO_API_URL . '/projects/owner', [
-                'headers' => $this->getHeaders(),
+                'headers' => $this->getHeaders($apiKey),
                 'timeout' => 50,
             ]);
             $body = json_decode(wp_remote_retrieve_body($response), true);
@@ -114,7 +180,7 @@ class ClientApi
      */
     public function getLanguages()
     {
-        $apiKey = $this->optionService->getOption('api_key');
+        $apiKey = $this->getDashboardApiKey();
 
         return $this->getClient($apiKey)->getResource('Languages')->getLanguages();
     }
@@ -126,7 +192,7 @@ class ClientApi
      */
     public function generateSocialMediaImage($data)
     {
-        if (!$this->optionService->getOption('api_key')) {
+        if (!$this->getDashboardApiKey()) {
             return null;
         }
 

@@ -5,14 +5,14 @@
  * Plugin URI:               https://imageseo.io
  * Description:              Optimize your images for search engines. Search engine optimization and web marketing strategy often neglect their images.
  * Author:                   WPChill
- * Version:                  3.1.1
+ * Version:                  3.2.20
  * Author URI:               https://www.wpchill.com/
  * License:                  GPLv3 or later
  * License URI:              http://www.gnu.org/licenses/gpl-3.0.html
  * Requires PHP:             7.0
  * Text Domain:              imageseo
+ * Tested up to:             7.1
  * Domain Path:              /languages/
- * Tested up to:             6.6
  *
  * Copyright 2019-2023        WPUmbrella      aurelio@wp-umbrella.com
  * Copyright 24.10.2023       WPChill         heyyy@wpchill.com
@@ -47,6 +47,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/vendor/autoload.php';
 
 use ImageSeoWP\Admin\SettingsPage;
+use ImageSeoWP\Admin\VersionNudge;
 use ImageSeoWP\Context;
 use ImageSeoWP\Processes\OnUploadImage;
 use ImageSeoWP\Services\BulkOptimizer;
@@ -54,7 +55,7 @@ use ImageSeoWP\Services\BulkOptimizer;
 define( 'IMAGESEO_NAME', 'ImageSEO' );
 define( 'IMAGESEO_SLUG', 'imageseo' );
 define( 'IMAGESEO_OPTION_GROUP', 'group-imageseo' );
-define( 'IMAGESEO_VERSION', '3.1.1' );
+define( 'IMAGESEO_VERSION', '3.2.20' );
 define( 'IMAGESEO_PHP_MIN', '7.4' );
 define( 'IMAGESEO_DEBUG', false );
 define( 'IMAGESEO_DEBUG_ALT', false );
@@ -62,7 +63,7 @@ define( 'IMAGESEO_BNAME', plugin_basename( __FILE__ ) );
 define( 'IMAGESEO_DIR', __DIR__ );
 define( 'IMAGESEO_DIR_LANGUAGES', IMAGESEO_DIR . '/languages' );
 define( 'IMAGESEO_DIR_DIST', IMAGESEO_DIR . '/dist' );
-define( 'IMAGESEO_API_URL', 'https://api.imageseo.com' );
+define( 'IMAGESEO_API_URL', 'https://api.imageseo.io' );
 define( 'IMAGESEO_APP_URL', 'https://app.imageseo.io' );
 define( 'IMAGESEO_SITE_URL', 'https://imageseo.io' );
 define( 'IMAGESEO_LANGUAGES', IMAGESEO_DIR . '/languages/' );
@@ -147,6 +148,11 @@ function imageseo_plugin_loaded() {
 		 * Render the settings page
 		 */
 		SettingsPage::get_instance();
+
+		/**
+		 * Update/auto-update nudges so installs stop rotting on old versions.
+		 */
+		VersionNudge::get_instance();
 
 		/**
 		 * We need this here so that the bulk optimizer is always available.
